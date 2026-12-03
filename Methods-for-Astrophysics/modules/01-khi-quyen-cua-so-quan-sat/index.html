@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 · Khí quyển & các cửa sổ quan sát — Astro‑PTA</title>
+<link rel="stylesheet" href="../../_shared/common.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="../../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../../index.html">Trang chủ</a> / Module 01</span>
+</div>
+<div class="wrap">
+  <h1>01 · Quan sát thiên văn & các cửa sổ khí quyển</h1>
+  <p class="lead">Nguồn: <code>ptanh_part1_introduction.pdf</code>, slide 5–36. Đối chiếu:
+  Bradt, <i>Astronomy Methods</i>, hình 2.1 (tr.26) &amp; hình 2.2 (tr.30).</p>
+
+  <nav class="toc card">
+    <b>Mục lục</b>
+    <ul>
+      <li><a href="#quan-sat">1. Vì sao quan sát thiên văn khác vật lý phòng thí nghiệm</a></li>
+      <li><a href="#cua-so">2. Các "cửa sổ" của khí quyển Trái Đất</a></li>
+      <li><a href="#radio">3. Cửa sổ radio & vi sóng</a></li>
+      <li><a href="#hongoai">4. Hồng ngoại</a></li>
+      <li><a href="#quanghoc">5. Cửa sổ quang học</a></li>
+      <li><a href="#uv-xray-gamma">6. Tử ngoại, tia X, tia gamma</a></li>
+      <li><a href="#quiz">7. Tự kiểm tra</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="quan-sat">1. Vì sao quan sát thiên văn khác vật lý phòng thí nghiệm</h2>
+  <div class="quote">
+    "Knowledge comes from observations. Theory helps us to understand the observations. Almost
+    everything we know about the Universe is due to the electromagnetic radiation we receive from
+    astronomical objects... In that sense astronomical observations differ from laboratory physics
+    – we have limited freedom to set up controlled experiments."
+    <cite>— slide 5</cite>
+  </div>
+  <p>Slide 6 tóm tắt 5 đặc điểm của thiên văn học như một "môn khoa học quan sát":</p>
+  <ul>
+    <li><b>Vũ trụ chính là phòng thí nghiệm</b> — không thể mang mẫu vật về bàn thí nghiệm.</li>
+    <li><b>Chỉ quan sát được, không tương tác</b> được với đối tượng nghiên cứu.</li>
+    <li><b>Chỉ thấy những hiện tượng đã xảy ra trong quá khứ</b> (ánh sáng cần thời gian truyền tới).</li>
+    <li><b>Phải diễn giải một "tấm ảnh chụp nhanh"</b> (snapshot) chứ không theo dõi được toàn bộ quá trình.</li>
+    <li><b>Chỉ có tính chất của ánh sáng</b> để suy ra mọi đại lượng vật lý khác — không đo trực tiếp được.</li>
+  </ul>
+
+  <div class="card">
+    <h3>💡 Giải thích thêm cho người mới bắt đầu</h3>
+    <p>Khác với một thí nghiệm trong phòng lab (có thể thay đổi điều kiện, lặp lại nhiều lần), nhà
+    thiên văn không thể "chỉnh" một ngôi sao hay thay đổi khoảng cách tới nó. Mọi kết luận vật lý
+    thiên văn đều được suy luận gián tiếp từ ánh sáng (hoặc hạt) thu được — đây là lý do vì sao các
+    kỹ thuật đo đạc chính xác (quang trắc, trắc quang, thống kê sai số) quan trọng bậc nhất trong
+    ngành này, và cũng là lý do môn học này tập trung vào "phương pháp" hơn là "lý thuyết".</p>
+  </div>
+
+  <h2 id="cua-so">2. Các "cửa sổ" của khí quyển Trái Đất</h2>
+  <p>Khí quyển Trái Đất không trong suốt với mọi bước sóng ánh sáng. Chỉ một số dải bước sóng —
+  gọi là "cửa sổ khí quyển" — truyền qua được tới mặt đất; phần còn lại phải quan sát từ bóng bay,
+  máy bay, hoặc vệ tinh (slide 7–11).</p>
+  <div class="quote">
+    "The optical and radio wavebands are the two major windows for ground based observing with
+    other wavelengths suffering severe attenuation by the Earth's atmosphere."
+    <cite>— slide 10 · xem thêm Bradt hình 2.2 "Atmospheric absorption", tr.30</cite>
+  </div>
+
+  <table>
+    <tr><th>Dải bước sóng</th><th>Quan sát được từ mặt đất?</th><th>Nguyên nhân hấp thụ / giới hạn</th></tr>
+    <tr><td>Radio (~5 MHz – 300 GHz)</td><td>Có</td><td>Giới hạn dưới bởi tầng điện ly (&gt;50 km); giới hạn trên bởi hấp thụ của hơi nước & CO₂</td></tr>
+    <tr><td>Vi sóng / dưới-mm (submm)</td><td>Một phần (cần nơi cao, khô)</td><td>Hấp thụ bởi hơi nước</td></tr>
+    <tr><td>Hồng ngoại (IR)</td><td>Một phần, chủ yếu near-IR</td><td>Hấp thụ bởi hơi nước & CO₂; khí quyển còn tự phát xạ IR đỉnh ~10 μm</td></tr>
+    <tr><td>Quang học (~300–1100 nm)</td><td>Có</td><td>Chịu ảnh hưởng của tiêu tán khí quyển (extinction) và nhiễu loạn (seeing)</td></tr>
+    <tr><td>Tử ngoại (UV)</td><td>Không</td><td>Hấp thụ bởi tầng ozone (20–30 km)</td></tr>
+    <tr><td>Tia X</td><td>Không</td><td>Hấp thụ bởi từng nguyên tử trong khí quyển</td></tr>
+    <tr><td>Tia Gamma (&lt;~50 GeV)</td><td>Không trực tiếp (nhưng dò được gián tiếp)</td><td>Hấp thụ bởi khí quyển, nhưng tạo mưa hạt thứ cấp phát bức xạ Cherenkov có thể quan sát từ mặt đất</td></tr>
+  </table>
+
+  <h2 id="radio">3. Cửa sổ radio & vi sóng</h2>
+  <p>Vấn đề lớn nhất của thiên văn vô tuyến không phải khí quyển mà là <b>nhiễu do con người gây ra</b>:</p>
+  <div class="quote">
+    "Man-made interference is a big problem. A cell phone on the Moon would be a strong radio
+    source!! Certain narrow bands are reserved for radio astronomy, and radio telescopes are
+    located in radio quiet areas."
+    <cite>— slide 12</cite>
+  </div>
+  <p>Kính tiêu biểu: Arecibo, FAST (Five-hundred-meter Aperture Spherical Telescope), VLBA (Very
+  Long Baseline Array), và ALMA — "By far the best interferometer array in mm/submm domain"
+  (slide 16). Ở vi sóng/submm, kính phải đặt ở nơi cao và khô (ALMA, SPT, ACT, CARMA mặt đất;
+  WMAP, Planck không gian; BOOMERanG bóng bay — slide 17–18).</p>
+
+  <h2 id="hongoai">4. Hồng ngoại</h2>
+  <p>Phần lớn dải hồng ngoại bị hơi nước/CO₂ hấp thụ; chỉ một số băng near-IR quan sát được từ mặt
+  đất (slide 19). Các kính hồng ngoại tiêu biểu (slide 20):</p>
+  <table>
+    <tr><th>Kính</th><th>Nền tảng</th><th>Dải bước sóng</th><th>Đường kính</th></tr>
+    <tr><td>SOFIA (2010–)</td><td>Máy bay Boeing 747</td><td>0.3–1600 μm</td><td>2.7 m</td></tr>
+    <tr><td>Spitzer (2003–)</td><td>Không gian</td><td>3–180 μm</td><td>0.85 m</td></tr>
+    <tr><td>WISE (2009–2011)</td><td>Không gian, khảo sát toàn bầu trời</td><td>3, 5, 12, 22 μm</td><td>—</td></tr>
+    <tr><td>Herschel (2009–2013)</td><td>Không gian</td><td>55–671 μm</td><td>3.5 m</td></tr>
+    <tr><td>JWST (2022–)</td><td>Không gian</td><td>0.6–28 μm</td><td>6.5 m</td></tr>
+  </table>
+
+  <h2 id="quanghoc">5. Cửa sổ quang học</h2>
+  <div class="quote">
+    "Light from the near UV to the near IR (~300–1100 nm) also passes through the atmosphere (not
+    coincidentally this includes the wavelength range our eye detects)."
+    <cite>— slide 23</cite>
+  </div>
+  <p>Các kính quang học mặt đất lớn nhất hiện nay (slide 25): GMT 25 m, TMT 30 m, ELT 40 m (đang
+  xây); SALT (Nam Phi) và Hobby–Eberly (Texas) 11 m; Gran Telescopio CANARIAS 10 m; 2 kính Keck ở
+  Hawaii; Subaru, 4 kính VLT ở Chile, Gemini North/South — tất cả 8 m; 2 kính Magellan và MMT 6.5 m.
+  Trong không gian: Hubble (2.4 m) và JWST (6 m — tối ưu cho hồng ngoại hơn quang học).</p>
+
+  <h2 id="uv-xray-gamma">6. Tử ngoại, tia X, tia gamma — bắt buộc quan sát ngoài khí quyển</h2>
+  <p><b>Tử ngoại:</b> hấp thụ bởi ozone 20–30 km → chỉ quan sát từ không gian (HST, FUSE, GALEX).</p>
+  <p><b>Tia X:</b> hấp thụ bởi từng nguyên tử khí quyển → cần bóng bay/vệ tinh. Nguồn tia X vũ trụ
+  đầu tiên, Scorpius X-1, được phát hiện bằng tên lửa năm 1962; Riccardo Giacconi nhận giải Nobel
+  2002 cho đóng góp này (slide 31). Kính tiêu biểu: Chandra, XMM-Newton, Suzaku (soft X-ray);
+  Integral, Swift (hard X-ray).</p>
+  <p><b>Tia Gamma:</b> năng lượng dưới ~50 GeV bị khí quyển hấp thụ hoàn toàn (vệ tinh Explorer 11,
+  1961, chỉ bắt được &lt;100 photon từ nền thiên hà). Nhưng gamma năng lượng rất cao lại
+  <i>quan sát được từ mặt đất</i> nhờ hiệu ứng Cherenkov: chúng tạo mưa hạt thứ cấp trong khí quyển
+  (10–20 km) phát bức xạ Cherenkov mà kính như HESS II, MAGIC, VERITAS, CANGAROO III thu được
+  (slide 33–34).</p>
+
+  <div class="card">
+    <h3>💡 Mẹo ghi nhớ nhanh</h3>
+    <p>Chỉ 2 "cửa sổ lớn" xuyên khí quyển gần như trọn vẹn: <b>radio</b> và <b>quang học</b>. Mọi
+    dải còn lại (vi sóng/submm, IR, UV, X, gamma năng lượng thấp) cần vị trí đặc biệt (núi cao, khô)
+    hoặc phải bay lên khí quyển/không gian — trừ gamma năng lượng rất cao lại "lách" được nhờ hiệu
+    ứng Cherenkov, một ngoại lệ dễ gây nhầm lẫn khi học.</p>
+  </div>
+
+  <h2 id="quiz">7. Tự kiểm tra</h2>
+  <div class="quiz">
+    <div class="quiz-q" data-correct="1">
+      <p><b>Câu 1.</b> Theo slide 10, hai cửa sổ khí quyển lớn nhất cho quan sát mặt đất là?</p>
+      <div class="opts">
+        <label><input type="radio" name="q1"> Tử ngoại và tia X</label>
+        <label><input type="radio" name="q1"> Radio và quang học</label>
+        <label><input type="radio" name="q1"> Hồng ngoại và tia gamma</label>
+        <label><input type="radio" name="q1"> Vi sóng và tia X</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="2">
+      <p><b>Câu 2.</b> Giới hạn trên của cửa sổ radio (~300 GHz) chủ yếu do:</p>
+      <div class="opts">
+        <label><input type="radio" name="q2"> Tầng điện ly phản xạ</label>
+        <label><input type="radio" name="q2"> Tầng ozone hấp thụ</label>
+        <label><input type="radio" name="q2"> Hấp thụ bởi hơi nước và CO₂</label>
+        <label><input type="radio" name="q2"> Nhiễu từ điện thoại di động</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="0">
+      <p><b>Câu 3.</b> Nguồn tia X vũ trụ đầu tiên được phát hiện năm 1962 bằng tên lửa là:</p>
+      <div class="opts">
+        <label><input type="radio" name="q3"> Scorpius X-1</label>
+        <label><input type="radio" name="q3"> Cygnus X-1</label>
+        <label><input type="radio" name="q3"> Sagittarius A*</label>
+        <label><input type="radio" name="q3"> Crab Nebula</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="3">
+      <p><b>Câu 4.</b> (Bổ sung) Tia gamma năng lượng rất cao có thể "quan sát được" từ mặt đất nhờ:</p>
+      <div class="opts">
+        <label><input type="radio" name="q4"> Chúng xuyên thẳng qua khí quyển không bị hấp thụ</label>
+        <label><input type="radio" name="q4"> Kính thiên văn vô tuyến thu trực tiếp được</label>
+        <label><input type="radio" name="q4"> Tầng ozone trở nên trong suốt ở năng lượng này</label>
+        <label><input type="radio" name="q4"> Bức xạ Cherenkov từ mưa hạt thứ cấp trong khí quyển</label>
+      </div>
+    </div>
+    <button class="btn-check">Chấm điểm</button>
+    <div class="quiz-score"></div>
+  </div>
+
+  <p style="margin-top:2em"><a href="../02-kinh-thien-van-quang-hoc/index.html">→ Tiếp theo: Module 02 — Kính thiên văn & Quang học</a></p>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="../../_shared/quiz.js"></script>
+</body>
+</html>

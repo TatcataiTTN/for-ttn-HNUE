@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astro-PTA · Phương pháp Vật lý Thiên văn — Tự học</title>
+<link rel="stylesheet" href="_shared/common.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="index.html">🔭 Astro‑PTA · Methods for Astrophysics</a>
+  <span class="crumbs"><a href="lectures/index.html">Lectures</a> · USTH · Trang chủ</span>
+</div>
+<div class="wrap">
+  <h1>Phương pháp Vật lý Thiên văn (Methods for Astrophysics)</h1>
+  <p class="lead">Trang tự học bám sát bài giảng <b>"Methods for Astrophysics"</b> — giảng viên
+  Phạm Tuấn Anh, Department of Astrophysics, VNSC/VAST — đối chiếu với hai giáo trình gốc:
+  <i>Astrophysical Techniques</i> (C.R. Kitchin) và <i>Astronomy Methods: A Physical Approach to
+  Astronomical Observations</i> (Hale Bradt, Cambridge 2004).</p>
+
+  <div class="card">
+    <b>Mô tả môn học (nguyên văn slide 2):</b>
+    <div class="quote">
+      "This course mainly focuses on the observational techniques. Basics of astronomy from
+      observational aspects such as telescopes, detectors, filters, the Earth's atmosphere, will
+      be covered. Students are expected to learn imaging techniques (CCD data reduction, aperture
+      photometry) together with data analysis including fitting procedure. As demonstrations,
+      students will measure the atmospheric extinction coefficient and make color magnitude
+      diagrams of some stellar clusters to derive their stellar age, distance, etc., using data
+      obtained from a small ground based telescope."
+      <cite>— ptanh_part1_introduction.pdf, slide 2</cite>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🎬 Lecture Walkthrough — Giảng bài theo slide gốc</h3>
+    <p>Toàn bộ 65 slide của <code>ptanh_part1_introduction.pdf</code>, từng slide một kèm ảnh gốc + lời
+    giảng song ngữ Anh–Việt + mức độ quan trọng + 8 bài tập có lời giải.
+    <a href="lectures/index.html"><b>→ Mở Lecture Walkthrough</b></a></p>
+  </div>
+
+  <h2>Danh sách module</h2>
+  <p>Chương trình gốc (slide "Content", slide 3) gồm 7 chủ đề. Trang này hiện dựng đủ <b>3 module</b>
+  (01, 02, 05) — hai module đầu bám đúng nội dung đã có trong file bài giảng
+  <code>ptanh_part1_introduction.pdf</code> (65 trang, "Part 1 — Introduction"); module 05 (Photometry)
+  được dựng trực tiếp từ 2 giáo trình tham khảo vì chưa có file bài giảng Part 2 của giảng viên cho phần
+  này — xem khung cảnh báo trong chính module 05. 4 module còn lại (03, 04, 06, 07) vẫn cần file bài
+  giảng Part 2+ hoặc thời gian để soạn từ giáo trình — xem khung cảnh báo bên dưới.</p>
+
+  <div class="grid cols-2">
+    <a class="mod-card" href="modules/01-khi-quyen-cua-so-quan-sat/index.html">
+      <span class="tag">Atmosphere</span>
+      <span class="status">Slide 5–36</span>
+      <h3>01 · Quan sát thiên văn & các cửa sổ khí quyển</h3>
+      <p>Vì sao phải quan sát từ bên ngoài khí quyển với phần lớn bước sóng; 7 cửa sổ EM
+      (radio, vi sóng, hồng ngoại, quang học, UV, tia X, tia gamma); các kính thiên văn tiêu biểu
+      từng dải.</p>
+    </a>
+    <a class="mod-card" href="modules/02-kinh-thien-van-quang-hoc/index.html">
+      <span class="tag">Optics</span>
+      <span class="status">Slide 37–65</span>
+      <h3>02 · Kính thiên văn & Quang học</h3>
+      <p>Độ phân giải góc (Rayleigh), công suất gom sáng, quang sai Seidel, giá đỡ xích đạo/alt-az,
+      quang học thích nghi (adaptive optics), các khảo sát bầu trời lớn. Có 3 máy tính tương tác
+      đã kiểm chứng công thức.</p>
+    </a>
+    <div class="mod-card disabled">
+      <span class="tag pending">Sắp có</span>
+      <h3>03 · Detectors: CCD</h3>
+      <p>Chưa có file bài giảng nguồn cho phần này.</p>
+    </div>
+    <div class="mod-card disabled">
+      <span class="tag pending">Sắp có</span>
+      <h3>04 · Imaging: PSF & Convolution</h3>
+      <p>Chưa có file bài giảng nguồn cho phần này.</p>
+    </div>
+    <a class="mod-card" href="modules/05-trac-quang-photometry/index.html">
+      <span class="tag">Photometry · từ giáo trình</span>
+      <span class="status">Kitchin + Bradt</span>
+      <h3>05 · Trắc quang (Photometry)</h3>
+      <p>Phương trình Pogson, thang cấp sao, hệ filter Johnson–Cousins–Glass, chỉ số màu, mô đun khoảng
+      cách, tỉ số tín hiệu/nhiễu (S/N=√N), nguyên lý giản đồ màu–độ sáng. 2 máy tính tương tác đã kiểm
+      chứng công thức.</p>
+    </a>
+    <div class="mod-card disabled">
+      <span class="tag pending">Sắp có</span>
+      <h3>06 · Statistics</h3>
+      <p>Chưa có file bài giảng nguồn cho phần này.</p>
+    </div>
+    <div class="mod-card disabled">
+      <span class="tag pending">Sắp có</span>
+      <h3>07 · Data analysis: Python</h3>
+      <p>Chưa có file bài giảng nguồn cho phần này.</p>
+    </div>
+  </div>
+
+  <div class="pending-note">
+    ⚠️ <b>Phạm vi trung thực:</b> File <code>ptanh_part1_introduction.pdf</code> trong thư mục dự án
+    chỉ có 65 slide, dừng ở slide 65 "Large Area Optical Surveys". Nội dung từ slide "Content"
+    (Detectors, Imaging, Photometry, Statistics, Data analysis) có nhắc tên nhưng CHƯA xuất hiện
+    trong file này — có thể nằm ở Part 2/3 chưa được cung cấp. Trang này không tự suy diễn nội dung
+    các phần đó; khi bạn có thêm file bài giảng (vd <code>ptanh_part2_...pdf</code>), đưa vào thư mục
+    dự án để dựng tiếp 5 module còn lại.
+  </div>
+
+  <h2>Nguồn & đối chiếu</h2>
+  <table>
+    <tr><th>Tài liệu</th><th>Vai trò</th><th>Trang/mục đã đối chiếu trong trang này</th></tr>
+    <tr>
+      <td>Pham Tuan Anh, <i>Methods for Astrophysics</i> — <code>ptanh_part1_introduction.pdf</code></td>
+      <td>Bài giảng chính (nguồn nội dung)</td>
+      <td>Toàn bộ 65 slide, trích dẫn theo số slide</td>
+    </tr>
+    <tr>
+      <td>C.R. Kitchin, <i>Astrophysical Techniques</i>, 5th ed. (bản PDF trong thư mục: ghi "4th
+      ed" ở trang bìa phụ nhưng nội dung PDF là bản in Taylor & Francis 2008 — đối chiếu bằng
+      marker "Final Proof" trong file)</td>
+      <td>Giáo trình tham khảo chính</td>
+      <td>Rayleigh criterion — tr.69; Seidel aberrations — tr.70; định nghĩa Pogson & cấp sao —
+      tr.330–331 (Module 05)</td>
+    </tr>
+    <tr>
+      <td>Hale Bradt, <i>Astronomy Methods: A Physical Approach to Astronomical Observations</i>,
+      Cambridge 2004</td>
+      <td>Giáo trình tham khảo phụ</td>
+      <td>Hình 2.1 "Bands of the EM spectrum" — tr.26; hình 2.2 "Atmospheric absorption" — tr.30;
+      hình 5.7 "Diffraction by circular aperture, Airy disk" — tr.118; mục 5.8–5.12 "Adaptive
+      optics" — tr.120–128; mục 8.3 "Astronomical magnitudes" — tr.225–232, Bảng 8.2 hệ filter
+      Johnson–Cousins–Glass — tr.228 (Module 05)</td>
+    </tr>
+  </table>
+  <p style="font-size:.88rem;color:#667">Script kiểm chứng công thức: <code>data/verify/verify_optics_formulas.py</code>
+  (Module 02, đối chiếu ví dụ Hubble θ=0.04" ở 4000Å) và <code>data/verify/verify_photometry_formulas.py</code>
+  (Module 05, đối chiếu ví dụ mô đun khoảng cách & tỉ lệ flux của Bradt) — cả hai chạy bằng <code>python3 -I</code>.</p>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+</body>
+</html>
