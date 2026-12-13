@@ -1,0 +1,980 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ tay nghiên cứu · AI cho nghiên cứu khoa học</title>
+<style>:root{--navy:#193a82;--text:#162d4d;--muted:#496183;--link:#1556a5;--line:#cedbef;--accent:#f2b33d;--tint:#eff5ff}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{font:18px/1.65 Arial,sans-serif;color:var(--text);background:white;margin:0}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{color:#773d00}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #b87900;outline-offset:4px}
+.frame{width:min(1260px,93%);margin:auto}
+header{background:var(--navy);color:white;border-bottom:5px solid var(--accent)}
+header nav{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;justify-content:flex-end;padding:15px 0}
+header a{color:white;font-size:16px;font-weight:bold;text-decoration:none}
+header a:hover{color:#ffda76}
+header a:first-child{margin-right:auto}
+.intro{background:#f1f6fd;border-bottom:1px solid var(--line);padding:34px 0 36px}
+.intro p{max-width:760px;margin:12px 0 0}
+.eyebrow{display:block;text-transform:uppercase;color:var(--link);letter-spacing:.12em;font-size:15px;font-weight:bold}
+h1,h2,h3,h4{color:var(--navy);line-height:1.23}
+h1{font-size:clamp(32px,4vw,46px);letter-spacing:-.025em;margin:8px 0}
+h2{font-size:clamp(29px,3.1vw,38px);letter-spacing:-.02em;margin:14px 0 22px}
+h3{font-size:clamp(23px,2vw,28px);margin:36px 0 14px}
+h4{font-size:21px;margin:25px 0 12px}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:clamp(24px,4vw,62px);align-items:start;margin:36px auto 80px}
+.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-right:15px;scrollbar-width:thin;font-size:16px;line-height:1.42}
+.toc nav{border-left:2px solid var(--line);margin-top:18px}
+.toc a{display:block;text-decoration:none;border-left:3px solid transparent;padding:7px 12px;margin-left:-2px}
+.toc a:hover,.toc a[aria-current]{border-left-color:var(--accent);background:var(--tint);color:var(--navy)}
+.toc a.top{font-weight:bold;padding-top:11px;padding-bottom:11px}
+.toc .sub{color:var(--muted);font-size:15px;padding-left:24px}
+.download{color:var(--navy);font-weight:bold;display:inline-block;padding:7px 13px;background:white;border:1px solid #9cafd4;border-radius:6px;text-decoration:none}
+.toc .download{margin:0;font-size:16px;display:block;text-align:center}
+article{min-width:0;max-width:910px}
+section+section{border-top:3px solid var(--navy);margin-top:46px;padding-top:35px}
+.chapter-mark{border-left:5px solid var(--accent);padding-left:11px}
+p,ul,ol{margin:0 0 18px}
+ul,ol{padding-left:26px}
+li{margin-bottom:13px;padding-left:4px}
+li::marker{font-weight:bold;color:var(--link)}
+strong{color:#112c56}
+.tablewrap{margin:18px 0 22px;overflow:auto}
+table{width:100%;table-layout:fixed;font-size:17px;line-height:1.48;border-spacing:0;border-collapse:collapse}
+tr:nth-child(even){background:#f2f6fc}
+td,th{border:1px solid #ccd9ec;padding:12px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+td:first-child{font-weight:bold;color:#193a75}
+th{background:var(--navy);color:white;border-color:#637fae}
+blockquote,pre{background:var(--tint);padding:16px 20px;border-left:4px solid var(--accent);margin:14px 0 21px}
+blockquote p:last-child{margin-bottom:0}
+code,pre{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{color:#16386a}
+.footlinks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:24px 0;font-size:16px;font-weight:bold}
+#mobile-toc{display:none}
+@media(max-width:1040px){
+ .layout{display:block;margin-top:16px}.toc{display:none}article{margin:auto}
+ #mobile-toc{display:block;background:#f5f8fe;margin:0 auto 28px;max-width:910px;padding:14px 17px;border:1px solid var(--line)}
+ #mobile-toc summary{font-weight:bold;color:var(--navy);cursor:pointer}
+ #mobile-toc a{display:block;padding:6px 0;font-size:16px}
+ #mobile-toc a.top{font-weight:bold}
+ #mobile-toc a.sub{margin-left:14px}
+}
+@media(max-width:740px){
+ header nav{gap:8px 16px;justify-content:flex-start}header a{font-size:15px}
+ .frame{width:92%}body{font-size:17px;line-height:1.55}.intro{padding:20px 0}.intro p{font-size:16px}
+ .tablewrap{overflow:visible}table,tbody,tr,td{display:block;min-width:0;width:100%!important}colgroup{display:none}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}td{border:0;padding:9px 14px}td+td{border-top:1px solid #e0e9f8}
+ td::before{content:attr(data-label);display:block;color:#425f89;font-size:14px;font-weight:bold;margin-bottom:3px}td:first-child{background:var(--tint)}
+ tr{margin-bottom:15px;border:1px solid var(--line);border-radius:6px;overflow:hidden}tr:nth-child(even){background:white}
+ td[style]{text-align:left!important}blockquote,pre{padding:13px 15px}
+}
+@page{size:A4;margin:14mm}
+@media print{.toc,#mobile-toc,header,.intro,.footlinks{display:none!important}body{font-size:11pt}.layout,article{display:block;margin:0;width:100%}table{font-size:10pt}.tablewrap{overflow:visible}h2,h3,h4{break-after:avoid}tr,blockquote,pre{break-inside:avoid}section+section{break-before:page}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media screen{h1,h2,h3,h4{text-wrap:balance}.toc .download{margin-left:0}}
+</style></head>
+<body id="top"><header><nav class="frame"><a href="../index.html">← Bài giảng</a><a href="../interactive/index.html">Dòng thời gian</a><a href="../lab/index.html">Thực hành</a><a href="so-tay.pdf" download>Tải PDF ↓</a></nav></header>
+<div class="intro"><div class="frame"><span class="eyebrow">AI cho nghiên cứu khoa học</span><h1>Sổ tay nghiên cứu</h1>
+<p>Từ một câu hỏi ban đầu, hãy lần đến bài gốc, kiểm tra cách đo và viết một kết luận có thể bảo vệ. Các liên kết trong từng bước dẫn tới hướng dẫn và nghiên cứu nguồn.</p></div></div>
+<main class="frame layout"><aside class="toc"><a href="so-tay.pdf" class="download" download>Tải sổ tay PDF · A4 ↓</a><nav aria-label="Mục lục"><a class="top" href="#khung">01 · Khung nghiên cứu</a><a class="sub" href="#khung-1">Quyết định thiết kế</a><a class="sub" href="#khung-2">Những quy trình cần phân biệt</a><a class="sub" href="#khung-3">Mười hai bước với điểm quay lại</a><a class="sub" href="#khung-4">Từ câu hỏi tới phương pháp</a><a class="sub" href="#khung-5">Hai module nối nhau</a><a class="sub" href="#khung-6">Quy tắc chia tuyến và lỗi cần chủ động tạo cho người học bắt</a><a class="sub" href="#khung-7">Thang đánh giá hồ sơ</a><a class="top" href="#tra-cuu">02 · Tra cứu và tải bài</a><a class="sub" href="#tra-cuu-1">Chọn loại công việc trước khi mở ô tìm kiếm</a><a class="sub" href="#tra-cuu-2">Chia câu hỏi thành hai lượt tìm</a><a class="sub" href="#tra-cuu-4">Dựng lịch sử theo quan hệ có bằng chứng</a><a class="sub" href="#tra-cuu-5">Lấy toàn văn rồi xác minh</a><a class="sub" href="#tra-cuu-6">Giữ được quan hệ giữa tệp, bài và nghiên cứu</a><a class="sub" href="#tra-cuu-7">Kiểm tra AI bằng một trường hợp có đáp án đối chiếu</a><a class="top" href="#vong-doi">03 · Thiết kế và thực hiện</a><a class="sub" href="#vong-doi-1">Năm góc nhìn bổ sung cho nhau</a><a class="sub" href="#vong-doi-2">Từ vấn đề đến bằng chứng có thể kiểm tra</a><a class="sub" href="#vong-doi-8">Đọc một dự án thật qua đề cương, báo cáo và phụ lục</a><a class="sub" href="#vong-doi-9">Vai trò của AI và dấu vết kiểm chứng</a><a class="top" href="#ai">04 · Kiểm chứng khi dùng AI</a><a class="sub" href="#ai-1">Xác định quy định áp dụng trước khi giao việc</a><a class="sub" href="#ai-2">Quy trình đề xuất để kiểm một nhận định</a><a class="sub" href="#ai-3">Bài mẫu có lời giải từ một con số dễ bị diễn giải sai</a><a class="sub" href="#ai-4">Chuyển sang nghiên cứu định tính ở Việt Nam</a><a class="sub" href="#ai-5">Mẫu nhật ký cho mỗi lần sử dụng</a><a class="sub" href="#ai-6">Kiểm tra khả năng tự làm</a></nav></aside>
+<details id="mobile-toc"><summary>Mục lục · 4 phần</summary><nav aria-label="Mục lục"><a class="top" href="#khung">01 · Khung nghiên cứu</a><a class="sub" href="#khung-1">Quyết định thiết kế</a><a class="sub" href="#khung-2">Những quy trình cần phân biệt</a><a class="sub" href="#khung-3">Mười hai bước với điểm quay lại</a><a class="sub" href="#khung-4">Từ câu hỏi tới phương pháp</a><a class="sub" href="#khung-5">Hai module nối nhau</a><a class="sub" href="#khung-6">Quy tắc chia tuyến và lỗi cần chủ động tạo cho người học bắt</a><a class="sub" href="#khung-7">Thang đánh giá hồ sơ</a><a class="top" href="#tra-cuu">02 · Tra cứu và tải bài</a><a class="sub" href="#tra-cuu-1">Chọn loại công việc trước khi mở ô tìm kiếm</a><a class="sub" href="#tra-cuu-2">Chia câu hỏi thành hai lượt tìm</a><a class="sub" href="#tra-cuu-4">Dựng lịch sử theo quan hệ có bằng chứng</a><a class="sub" href="#tra-cuu-5">Lấy toàn văn rồi xác minh</a><a class="sub" href="#tra-cuu-6">Giữ được quan hệ giữa tệp, bài và nghiên cứu</a><a class="sub" href="#tra-cuu-7">Kiểm tra AI bằng một trường hợp có đáp án đối chiếu</a><a class="top" href="#vong-doi">03 · Thiết kế và thực hiện</a><a class="sub" href="#vong-doi-1">Năm góc nhìn bổ sung cho nhau</a><a class="sub" href="#vong-doi-2">Từ vấn đề đến bằng chứng có thể kiểm tra</a><a class="sub" href="#vong-doi-8">Đọc một dự án thật qua đề cương, báo cáo và phụ lục</a><a class="sub" href="#vong-doi-9">Vai trò của AI và dấu vết kiểm chứng</a><a class="top" href="#ai">04 · Kiểm chứng khi dùng AI</a><a class="sub" href="#ai-1">Xác định quy định áp dụng trước khi giao việc</a><a class="sub" href="#ai-2">Quy trình đề xuất để kiểm một nhận định</a><a class="sub" href="#ai-3">Bài mẫu có lời giải từ một con số dễ bị diễn giải sai</a><a class="sub" href="#ai-4">Chuyển sang nghiên cứu định tính ở Việt Nam</a><a class="sub" href="#ai-5">Mẫu nhật ký cho mỗi lần sử dụng</a><a class="sub" href="#ai-6">Kiểm tra khả năng tự làm</a></nav></details>
+<article><section id="khung" data-name="Khung nghiên cứu" data-summary="Chọn câu hỏi, nắm mười hai bước và tìm đúng chỗ cần quay lại."><div class="eyebrow chapter-mark">Phần 01 · Khung nghiên cứu</div><h2>Quy trình nghiên cứu khoa học và AI trong nghiên cứu</h2>
+<h3 id="khung-1">Quyết định thiết kế</h3>
+<p>Người học mới thường bắt đầu bằng tên công cụ. Trong buổi đầu, hãy đưa cho họ một câu cần kiểm tra. “Làm bài tốt hơn khi dùng AI có nghĩa là đã học tốt hơn.” Nếu câu này đúng, ta phải quan sát được điều gì khi rút hỗ trợ? Mỗi phần học sẽ thay đổi hoặc thu hẹp câu trả lời bằng một chứng cứ mới.</p>
+<p><strong>Sản phẩm cuối</strong> là hồ sơ nghiên cứu có thể chuyển cho một bạn khác kiểm tra. Người nhận cần tìm lại được bài, hiểu tại sao bài được chọn, tính lại một kết quả, chỉ ra điều còn chưa biết và quyết định loại dữ liệu cần có để trả lời câu hỏi tiếp theo. Người học mới có thể hoàn thành hồ sơ với tài liệu công khai mà chưa cần tuyển người tham gia.</p>
+<p><strong>Hai lần thực hiện.</strong> Lần đầu làm tay trên một bài để học cách phát hiện lỗi. Lần sau, chỉ dùng AI nếu quy định của lớp, đơn vị và nơi dự định công bố cho phép. So sánh đầu ra với nguồn và ghi rõ phần phải sửa. Khi bị hạn chế, làm bằng bảng tính và công cụ quản lý tài liệu. AI trong vai trò trợ lý nghiên cứu khác với AI trong vai trò đối tượng được nghiên cứu.</p>
+<h3 id="khung-2">Những quy trình cần phân biệt</h3>
+<div class="tablewrap"><table><colgroup><col style="width:22%"/><col style="width:38%"/><col style="width:40%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Căn cứ</th>
+<th scope="col">Việc nhóm nghiên cứu thực sự làm</th>
+<th scope="col">Quyết định dạy học</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Căn cứ"><a href="https://lichsu.hnue.edu.vn/TabId/228/articleID/77/default.aspx" rel="noopener" target="_blank">Khoa Lịch sử HNUE</a></td>
+<td data-label="Việc nhóm nghiên cứu thực sự làm">Lựa chọn đề tài và người hướng dẫn, sưu tầm, chọn lọc và xử lý tư liệu, trình bày kết quả. Đây là ví dụ của một khoa.</td>
+<td data-label="Quyết định dạy học">Mở bằng hồ sơ vấn đề, người nhận xét và nguồn gốc tư liệu.</td>
+</tr>
+<tr>
+<td data-label="Căn cứ"><a href="https://www.bmj.com/content/385/bmj-2023-078384" rel="noopener" target="_blank">TARCiS</a> và <a href="https://www.prisma-statement.org/prisma-search" rel="noopener" target="_blank">PRISMA-S</a></td>
+<td data-label="Việc nhóm nghiên cứu thực sự làm">Ghi cách lần trích dẫn và cách báo cáo tìm kiếm.</td>
+<td data-label="Quyết định dạy học">Ghi bài mốc, hướng, ngày, truy vấn, nguồn, số vòng và lý do dừng. Bài tập chọn lọc chưa đủ để tuyên bố tổng quan hệ thống.</td>
+</tr>
+<tr>
+<td data-label="Căn cứ"><a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/" rel="noopener" target="_blank">Crossref</a> và <a href="https://scholar.google.com/intl/en-US/scholar/help.html" rel="noopener" target="_blank">Google Scholar</a></td>
+<td data-label="Việc nhóm nghiên cứu thực sự làm">Từ bản ghi thư mục tìm bản đọc được rồi đối chiếu phiên bản.</td>
+<td data-label="Quyết định dạy học">Ghép DOI với nhan đề và tác giả. Mỗi nhận định còn cần vị trí trong văn bản.</td>
+</tr>
+<tr>
+<td data-label="Căn cứ"><a href="https://www.povertyactionlab.org/resource/pre-analysis-plans" rel="noopener" target="_blank">J-PAL</a></td>
+<td data-label="Việc nhóm nghiên cứu thực sự làm">Chốt trước kết quả chính, so sánh, cách xử lý dữ liệu và kiểm định trong nghiên cứu đánh giá tác động.</td>
+<td data-label="Quyết định dạy học">Chỉ rõ cái gì đã định trước, cái gì mới xuất hiện khi xem dữ liệu. Đối chiếu với <a href="https://www.povertyactionlab.org/resource/data-analysis" rel="noopener" target="_blank">hướng dẫn phân tích</a>.</td>
+</tr>
+<tr>
+<td data-label="Căn cứ"><a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/choices-in-edtech-using-generative-ai-chatgpt-for-ks3-science-lesson-preparation-2024-teacher-choices-trial" rel="noopener" target="_blank">EEF và NFER</a></td>
+<td data-label="Việc nhóm nghiên cứu thực sự làm">Công khai đề cương và báo cáo đánh giá việc giáo viên dùng ChatGPT để soạn bài.</td>
+<td data-label="Quyết định dạy học">Đối chiếu kế hoạch với mẫu phân tích cuối cùng. Phân biệt thời gian giáo viên tiết kiệm với kết quả học tập của học sinh.</td>
+</tr>
+<tr>
+<td data-label="Căn cứ"><a href="https://hnuejs.edu.vn/es/publication-policies" rel="noopener" target="_blank">HNUE Journal of Educational Science</a> và <a href="https://hnuejs.edu.vn/ss/publication-policies" rel="noopener" target="_blank">HNUE Journal of Social Sciences</a></td>
+<td data-label="Việc nhóm nghiên cứu thực sự làm">Nêu phạm vi sử dụng và khai báo AI ở cấp tạp chí.</td>
+<td data-label="Quyết định dạy học">Kiểm chính sách trước khi dùng công cụ, kiểm lại trước khi nộp. Quy định của một tạp chí chỉ áp dụng đúng phạm vi của nó.</td>
+</tr>
+<tr>
+<td data-label="Căn cứ"><a href="https://www.povertyactionlab.org/resource/pre-publication-planning-and-proofing" rel="noopener" target="_blank">J-PAL trước công bố</a></td>
+<td data-label="Việc nhóm nghiên cứu thực sự làm">Lập lịch rà soát, kiểm tra chứng cứ và phối hợp các bên trước khi phát hành.</td>
+<td data-label="Quyết định dạy học">Đổi hồ sơ giữa hai người học để thử tái lập, rà dữ liệu nhạy cảm và quyền chia sẻ.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="khung-3">Mười hai bước với điểm quay lại</h3>
+<p>Đây là khung tổng hợp cho bài giảng. Tùy câu hỏi, nhóm có thể đi lại nhiều vòng. Mỗi hàng xác định việc người học phải làm được kể cả khi tắt AI.</p>
+<div class="tablewrap"><table><colgroup><col style="width:20%"/><col style="width:32%"/><col style="width:25%"/><col style="width:23%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Bước và quyết định</th>
+<th scope="col">Thao tác và sản phẩm</th>
+<th scope="col">Phép thử để đi tiếp</th>
+<th scope="col">Khi chưa đạt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bước và quyết định">01 · Vấn đề nào đáng giải quyết?</td>
+<td data-label="Thao tác và sản phẩm">Ghi người gặp khó khăn, việc họ làm, dấu hiệu và quyết định họ cần đưa ra. Tách quan sát khỏi phỏng đoán nguyên nhân.</td>
+<td data-label="Phép thử để đi tiếp">Đưa ra một quan sát có thể khiến mình đổi ý.</td>
+<td data-label="Khi chưa đạt">Hỏi lại người dùng kết quả, thu hẹp nhiệm vụ.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">02 · Trước khi có tên gọi hiện nay, ai từng hỏi chuyện tương tự?</td>
+<td data-label="Thao tác và sản phẩm">Tạo bảng thuật ngữ cũ và mới, tìm bài tổng quan ban đầu rồi lần về công trình gốc và theo các bài dẫn về sau.</td>
+<td data-label="Phép thử để đi tiếp">Chỉ ra được câu văn cho thấy bài sau dùng, sửa hoặc bác bỏ ý nào.</td>
+<td data-label="Khi chưa đạt">Đổi từ khóa, tìm nguồn gần nhất, ghi rõ chỗ chưa xác nhận.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">03 · Có đọc đúng tài liệu không?</td>
+<td data-label="Thao tác và sản phẩm">Mở DOI hoặc tra nhan đề, tìm bản hợp lệ, so đầu trang với bản ghi, kiểm đính chính, gắn tệp vào thư viện.</td>
+<td data-label="Phép thử để đi tiếp">Người thứ hai mở lại được đúng phiên bản và vị trí.</td>
+<td data-label="Khi chưa đạt">Đánh dấu chờ toàn văn, hỏi thư viện hoặc tác giả.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">04 · Tập bài đại diện đến đâu?</td>
+<td data-label="Thao tác và sản phẩm">Lập tiêu chí, chạy tìm kiếm, xuất kết quả, khử trùng, tách báo cáo cùng nghiên cứu, ghi lý do loại.</td>
+<td data-label="Phép thử để đi tiếp">Từ nhật ký có thể chạy lại từng lượt và giải thích số lượng.</td>
+<td data-label="Khi chưa đạt">Bổ sung nguồn, ghi nhận ngôn ngữ, thời gian và tài liệu chưa lấy được.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">05 · Các kết quả có thực sự mâu thuẫn?</td>
+<td data-label="Thao tác và sản phẩm">Trích đối tượng, thiết kế, đối chứng, thước đo, thời điểm, kết quả và hạn chế. Xếp theo tuyến.</td>
+<td data-label="Phép thử để đi tiếp">Tìm ít nhất một cách giải thích khác biệt giữa hai nghiên cứu.</td>
+<td data-label="Khi chưa đạt">Kiểm lại thước đo và mẫu. Bài khác câu hỏi được giữ ở phần bối cảnh.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">06 · Câu hỏi nào còn mở?</td>
+<td data-label="Thao tác và sản phẩm">Nêu điều đã biết, chưa rõ trong phạm vi đã rà, cách tìm bằng chứng ngược và câu hỏi hẹp.</td>
+<td data-label="Phép thử để đi tiếp">Có thể nêu loại dữ liệu sẽ thay đổi kết luận.</td>
+<td data-label="Khi chưa đạt">Quay lại 02–05 nếu bài mới đã trả lời câu hỏi.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">07 · Chọn thiết kế nào?</td>
+<td data-label="Thao tác và sản phẩm">Chọn tổng quan, định lượng, định tính hoặc hỗn hợp. Xác định đơn vị, mẫu, phép đo, đối sánh và kế hoạch phân tích.</td>
+<td data-label="Phép thử để đi tiếp">Mỗi vế câu hỏi tương ứng một nguồn dữ liệu và một phép phân tích.</td>
+<td data-label="Khi chưa đạt">Hạ mức khẳng định hoặc đổi thiết kế.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">08 · Đã có quyền và đủ điều kiện chưa?</td>
+<td data-label="Thao tác và sản phẩm">Kiểm phê duyệt, đồng thuận, quyền dùng dữ liệu và AI. Lập phương án bảo mật. Thử công cụ trong phạm vi được phép.</td>
+<td data-label="Phép thử để đi tiếp">Có quyết định cần thiết trước tiếp xúc người tham gia, kể cả thử nghiệm nhỏ.</td>
+<td data-label="Khi chưa đạt">Tạm dừng thu mới. Thử bằng dữ liệu giả lập, rà lại đề cương.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">09 · Những ai hay tài liệu nào thực sự đi vào phân tích?</td>
+<td data-label="Thao tác và sản phẩm">Lưu bản gốc chỉ đọc, từ điển biến hoặc sổ mã, nhật ký thiếu và loại, bản phân tích có phiên bản.</td>
+<td data-label="Phép thử để đi tiếp">Số lượng khớp ở từng bước theo đúng đơn vị.</td>
+<td data-label="Khi chưa đạt">Lần về nguồn khi trùng mã, sai thang hoặc thất thoát mẫu.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">10 · Kết quả vững đến đâu?</td>
+<td data-label="Thao tác và sản phẩm">Chạy lại bằng quy trình có lưu, so với kế hoạch, thử giả định khác, tìm trường hợp trái chiều.</td>
+<td data-label="Phép thử để đi tiếp">Người khác tái tạo được bảng hoặc lần từ chủ đề về đoạn dữ liệu đã ẩn danh.</td>
+<td data-label="Khi chưa đạt">Sửa lỗi có lưu vết. Báo cả phân tích làm thay đổi cách hiểu.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">11 · Bằng chứng cho phép viết gì?</td>
+<td data-label="Thao tác và sản phẩm">Một nhận định, một chứng cứ có địa chỉ, một lý giải và giới hạn. Đối chiếu tài liệu ngược chiều và nhật ký AI.</td>
+<td data-label="Phép thử để đi tiếp">Từng số, đơn vị, đối chứng, thời điểm và động từ đều có căn cứ.</td>
+<td data-label="Khi chưa đạt">Viết hẹp lại, đổi phát biểu nhân quả thành mô tả nếu thiếu điều kiện.</td>
+</tr>
+<tr>
+<td data-label="Bước và quyết định">12 · Người khác có kiểm lại được không?</td>
+<td data-label="Thao tác và sản phẩm">Đóng gói README, phiên bản, trích dẫn, mã, dữ liệu được chia sẻ hoặc thủ tục xin quyền. Phản hồi phản biện và theo dõi đính chính.</td>
+<td data-label="Phép thử để đi tiếp">Bạn khác lần lại một kết quả từ đầu và ghi sai khác.</td>
+<td data-label="Khi chưa đạt">Sửa bản, ghi ngày và lý do, thông báo nơi đã chia sẻ theo quy trình của nơi công bố.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="khung-4">Từ câu hỏi tới phương pháp</h3>
+<ul>
+<li><strong>Tổng quan.</strong> Muốn hiểu tranh luận thay đổi thế nào thì so sánh nguồn gốc khái niệm, bối cảnh, lý do đổi phép đo qua thời gian. Muốn tổng hợp có hệ thống thì lập giao thức trước, tìm đủ nguồn phù hợp, sàng lọc và đánh giá nguy cơ sai lệch theo thiết kế. Chỉ gộp thống kê khi các ước lượng cùng đại lượng có thể so sánh.</li>
+<li><strong>Định lượng.</strong> Muốn ước lượng chênh lệch điểm tự lực giữa hai cách gợi ý thì định nghĩa rõ cách gợi ý, thời điểm, đơn vị phân nhóm và đơn vị quan sát. Tính cỡ mẫu theo mức chênh đáng quan tâm, độ biến thiên, hao hụt và sự phụ thuộc trong lớp. Khi chỉ có nhật ký tự chọn công cụ, xét sai lệch tự chọn và báo mối liên hệ.</li>
+<li><strong>Định tính.</strong> Muốn biết vì sao người học bỏ qua gợi ý thì chọn trường hợp đa dạng, hỏi về một lượt làm cụ thể, đối chiếu lời kể với bản nháp được phép dùng. Lưu quyết định mã hóa, vị thế người nghiên cứu và trường hợp ngược. Không suy tỷ lệ toàn bộ người học từ mẫu chủ đích.</li>
+<li><strong>Hỗn hợp.</strong> Chọn trường hợp điểm luyện cao nhưng điểm tự lực thấp và trường hợp ngược lại để phỏng vấn. Ghép số và lời kể vào một bảng theo mã ẩn danh. Nếu hai nguồn bất đồng, kiểm lại điều kiện đo trước khi giải thích.</li>
+</ul>
+<h3 id="khung-5">Hai module nối nhau</h3>
+<p>Mỗi module gồm năm phần. Có thể dạy mỗi module trong một buổi 120 phút hoặc tách đôi tại lúc chuyển từ làm mẫu sang thực hành. Thời lượng là dự kiến. Người học có thể dừng sau buổi đầu với một sản phẩm hoàn chỉnh.</p>
+<div class="tablewrap"><table><colgroup><col style="width:24%"/><col style="width:9%"/><col style="width:40%"/><col style="width:27%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Phần</th>
+<th scope="col" style="text-align: right;">Phút</th>
+<th scope="col">Hoạt động chính</th>
+<th scope="col">Sản phẩm được kiểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phần">A1 · Từ hiện tượng đến lịch sử</td>
+<td data-label="Phút" style="text-align: right;">15</td>
+<td data-label="Hoạt động chính">Phân biệt điểm khi có hỗ trợ với tự lực. Dịch từ khóa qua các giai đoạn.</td>
+<td data-label="Sản phẩm được kiểm">Phiếu vấn đề và ba nhóm từ</td>
+</tr>
+<tr>
+<td data-label="Phần">A2 · Truy vết hai chiều</td>
+<td data-label="Phút" style="text-align: right;">25</td>
+<td data-label="Hoạt động chính">Đọc Andrade, lần về Nicol, tìm Yan và giải thích chức năng trích dẫn.</td>
+<td data-label="Sản phẩm được kiểm">Chuỗi ba mốc có địa chỉ</td>
+</tr>
+<tr>
+<td data-label="Phần">A3 · Tải và kiểm bản</td>
+<td data-label="Phút" style="text-align: right;">30</td>
+<td data-label="Hoạt động chính">Mở trang tạp chí, tải PDF, kiểm lỗi 4:4, năm online, đính chính, gắn Zotero.</td>
+<td data-label="Sản phẩm được kiểm">Một bản ghi sạch và nhật ký truy cập</td>
+</tr>
+<tr>
+<td data-label="Phần">A4 · Chọn và đọc tập bài</td>
+<td data-label="Phút" style="text-align: right;">25</td>
+<td data-label="Hoạt động chính">Chạy truy vấn, sàng lọc, đọc chéo, phân biệt bản ghi và nghiên cứu.</td>
+<td data-label="Sản phẩm được kiểm">Nhật ký tìm và ma trận bằng chứng</td>
+</tr>
+<tr>
+<td data-label="Phần">A5 · Kể lại lịch sử</td>
+<td data-label="Phút" style="text-align: right;">25</td>
+<td data-label="Hoạt động chính">Thử 3, 4, 5 tuyến, đối chiếu mạng với đoạn trích và đặt lại câu hỏi.</td>
+<td data-label="Sản phẩm được kiểm">Đoạn tổng hợp có giới hạn</td>
+</tr>
+<tr>
+<td data-label="Phần">B1 · Thiết kế</td>
+<td data-label="Phút" style="text-align: right;">25</td>
+<td data-label="Hoạt động chính">Chuyển khoảng trống thành câu hỏi và lựa chọn phương pháp.</td>
+<td data-label="Sản phẩm được kiểm">Đề cương một trang</td>
+</tr>
+<tr>
+<td data-label="Phần">B2 · Quyền và dữ liệu</td>
+<td data-label="Phút" style="text-align: right;">20</td>
+<td data-label="Hoạt động chính">Rà chính sách AI, đạo đức, thử công cụ và lập kế hoạch.</td>
+<td data-label="Sản phẩm được kiểm">Kế hoạch và nhật ký thay đổi</td>
+</tr>
+<tr>
+<td data-label="Phần">B3 · Phân tích</td>
+<td data-label="Phút" style="text-align: right;">30</td>
+<td data-label="Hoạt động chính">Kiểm số mẫu EEF, tính lại Bảng 1 của Bastani và kiểm tra cách hiểu.</td>
+<td data-label="Sản phẩm được kiểm">Bảng kết quả có đơn vị</td>
+</tr>
+<tr>
+<td data-label="Phần">B4 · Viết và kiểm AI</td>
+<td data-label="Phút" style="text-align: right;">25</td>
+<td data-label="Hoạt động chính">Đối chiếu Kestin với Bastani, sửa câu quá lời, ghi quyết định.</td>
+<td data-label="Sản phẩm được kiểm">Đoạn thảo luận đã kiểm nguồn</td>
+</tr>
+<tr>
+<td data-label="Phần">B5 · Công bố và kiểm lại</td>
+<td data-label="Phút" style="text-align: right;">20</td>
+<td data-label="Hoạt động chính">Đổi vai phản biện, kiểm phiên bản và tái lập độc lập.</td>
+<td data-label="Sản phẩm được kiểm">Gói bàn giao có biên bản</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="khung-6">Quy tắc chia tuyến và lỗi cần chủ động tạo cho người học bắt</h3>
+<p>Dùng 14 bài chọn có chủ đích từ tài liệu BTL2, kiểm DOI với Crossref. Chia thành năm tuyến gồm giàn giáo học tập, theo dõi nhận thức, đánh giá và phản hồi, vai trò AI, thử nghiệm gia sư AI. Khi còn bốn tuyến, gộp hai tuyến AI. Khi còn ba, gộp theo dõi nhận thức với đánh giá và phản hồi. Mỗi bài có một vị trí chính để dễ nhìn. Một bài có thể liên quan nhiều tuyến. Đây là quy ước của người soạn, độc lập với cụm thuật toán.</p>
+<p>Bốn bẫy cài vào hoạt động là trích dẫn sai số bài, hai năm của cùng DOI, đính chính không thay đổi kết quả và nhầm phần trăm với điểm phần trăm. Mỗi lần người học phải chỉ ra vị trí kiểm được bằng chứng. Giao thêm một bài khác chủ đề để đánh giá khả năng chuyển giao.</p>
+<h3 id="khung-7">Thang đánh giá hồ sơ</h3>
+<p>Mỗi tiêu chí có ba mức. 0 là thiếu hoặc sai, 1 là đã có nhưng người khác chưa kiểm lại được, 2 là đã được bạn học đối chiếu và chỉ ra căn cứ.</p>
+<ol>
+<li>Lịch sử có mốc, bằng chứng liên hệ và thay đổi câu hỏi.</li>
+<li>Bản ghi định danh đúng bài, phiên bản, chỗ đọc và quyền sử dụng.</li>
+<li>Câu hỏi, phương pháp, đơn vị và dữ liệu khớp nhau.</li>
+<li>Kết quả có phép kiểm, giới hạn và nhận định ngược chiều.</li>
+<li>Hồ sơ lưu được quyết định về AI, quyền chia sẻ và kết quả kiểm tra chéo.</li>
+</ol>
+<p>Ngưỡng gợi ý cho lớp là 8/10. Tài liệu bịa, số không truy nguyên được hoặc thiếu quyền dùng dữ liệu phải sửa trước khi chia sẻ. Điểm tự động trên web chỉ kiểm các thao tác có đáp án xác định. Người dạy hoặc bạn học đọc và đánh giá lập luận.</p><div class="footlinks"><a href="#top">↑ Mục lục</a><a href="#tra-cuu">Tra cứu và tải bài →</a></div></section><section id="tra-cuu" data-name="Tra cứu và tải bài" data-summary="Lần theo một ý tưởng, tải bản gốc và kiểm tra những chi tiết dễ chép sai."><div class="eyebrow chapter-mark">Phần 02 · Tra cứu và tải bài</div><h2>Từ dấu vết đầu tiên đến một nhận định có thể kiểm tra</h2>
+<p><strong>Tình huống mở đầu.</strong> Một sinh viên nhờ AI gợi ý từng bước và nộp được lời giải tốt hơn. Nếu hôm sau phải tự làm bài tương đương, kết quả sẽ thế nào? Để tìm được tài liệu có thể trả lời, cần phân biệt điểm sản phẩm lúc được hỗ trợ, khả năng tự đánh giá và năng lực thực hiện khi tắt hỗ trợ. Mỗi khái niệm dẫn đến một cách tìm khác nhau.</p>
+<p><strong>Sản phẩm cần có.</strong> Người học bàn giao một nhật ký tìm kiếm, sơ đồ lịch sử có dẫn chứng cho từng quan hệ, bản ghi thư mục đi kèm đường dẫn toàn văn đã kiểm, và một nhận định giới hạn đúng theo phép đo. Bạn cùng nhóm phải lần lại được từ câu nhận định tới đúng dòng trong nguồn.</p>
+<h3 id="tra-cuu-1">1. Chọn loại công việc trước khi mở ô tìm kiếm</h3>
+<div class="tablewrap"><table><colgroup><col style="width:18%"/><col style="width:36%"/><col style="width:46%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Quyết định</th>
+<th scope="col">Tìm hiểu lịch sử để xây dựng đề tài</th>
+<th scope="col">Tổng quan hệ thống để trả lời câu hỏi xác định</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Quyết định">Mục đích</td>
+<td data-label="Tìm hiểu lịch sử để xây dựng đề tài">Mô tả những cách định nghĩa, đo lường và tranh luận đã thay đổi</td>
+<td data-label="Tổng quan hệ thống để trả lời câu hỏi xác định">Nhận diện, thẩm định và tổng hợp bằng chứng đủ điều kiện theo kế hoạch</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Chọn tài liệu</td>
+<td data-label="Tìm hiểu lịch sử để xây dựng đề tài">Bắt đầu từ bài tổng quan, bài gốc hoặc công trình có quan điểm khác nhau. Nêu lý do chọn</td>
+<td data-label="Tổng quan hệ thống để trả lời câu hỏi xác định">Định trước phạm vi, tiêu chí nhận và loại, nguồn, cách tìm, quy tắc sàng lọc, thẩm định, tổng hợp và xử lý bất đồng</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Khi tìm được điều bất ngờ</td>
+<td data-label="Tìm hiểu lịch sử để xây dựng đề tài">Đổi từ khóa, mở thêm hướng và ghi lý do</td>
+<td data-label="Tổng quan hệ thống để trả lời câu hỏi xác định">Lưu các sửa đổi so với đề cương, thời điểm và lý do. Kiểm tra ảnh hưởng tới các bản ghi trước</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Điều kiện dừng</td>
+<td data-label="Tìm hiểu lịch sử để xây dựng đề tài">Dừng tạm khi trả lời được câu hỏi lịch sử trong phạm vi đã nêu, đã tìm bằng chứng trái chiều và đã ghi phần còn thiếu</td>
+<td data-label="Tổng quan hệ thống để trả lời câu hỏi xác định">Hoàn tất chiến lược và cập nhật như đã định, giải quyết trường hợp chưa rõ hoặc báo cáo chúng, kiểm lại số liệu và dấu vết</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Mức kết luận</td>
+<td data-label="Tìm hiểu lịch sử để xây dựng đề tài">“Trong các tài liệu đã khảo sát…”</td>
+<td data-label="Tổng quan hệ thống để trả lời câu hỏi xác định">Báo phạm vi tìm, nguy cơ bỏ sót, sai lệch của nghiên cứu và độ chắc chắn của kết luận</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cột lịch sử là thiết kế cho buổi học. Cột hệ thống vận dụng <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04" rel="noopener" target="_blank">Cochrane Handbook, chương 4</a> theo phạm vi phù hợp. Cochrane hướng dẫn tổng quan can thiệp và có yêu cầu riêng cho lĩnh vực sức khỏe. Với giáo dục, chọn cơ sở dữ liệu đúng chuyên ngành, chẳng hạn ERIC. <a href="https://www.prisma-statement.org/prisma-search" rel="noopener" target="_blank">PRISMA-S</a> là hướng dẫn <strong>báo cáo cách tìm</strong> gồm 16 mục. Điền bảng kiểm hay vẽ lưu đồ chưa đủ để xác lập chất lượng một nghiên cứu.</p>
+<h3 id="tra-cuu-2">2. Chia câu hỏi thành hai lượt tìm</h3>
+<p><strong>Lượt nền tảng.</strong> Hỏi “Trước khi có AI tạo sinh, giới nghiên cứu đã giải thích việc người học tự nhận ra sai sót và dùng phản hồi như thế nào?”. Nếu buộc mọi kết quả phải chứa từ ChatGPT, phần lịch sử này có thể biến mất.</p>
+<p><strong>Lượt tìm bằng chứng trực tiếp.</strong> Hỏi “Trong học toán phổ thông, nhóm được dùng gia sư AI trong lúc luyện tập làm bài kiểm tra độc lập ra sao so với nhóm được dùng tài liệu học thông thường?”. Đặt điều kiện trước khi nhìn kết quả.</p>
+<div class="tablewrap"><table><colgroup><col style="width:20%"/><col style="width:33%"/><col style="width:47%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Thành phần</th>
+<th scope="col">Từ khóa khởi đầu</th>
+<th scope="col">Quyết định khi đọc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Thành phần">Người học</td>
+<td data-label="Từ khóa khởi đầu">high school, secondary school, student</td>
+<td data-label="Quyết định khi đọc">Kiểm tra cấp học trong phần mô tả mẫu</td>
+</tr>
+<tr>
+<td data-label="Thành phần">Hỗ trợ</td>
+<td data-label="Từ khóa khởi đầu">generative AI, GPT, AI tutor</td>
+<td data-label="Quyết định khi đọc">Ghi rõ công cụ đưa đáp án, gợi ý từng bước hay phản hồi</td>
+</tr>
+<tr>
+<td data-label="Thành phần">Đối chứng</td>
+<td data-label="Từ khóa khởi đầu">control, usual practice</td>
+<td data-label="Quyết định khi đọc">Kiểm tra nhóm kia được tiếp cận nguồn lực nào</td>
+</tr>
+<tr>
+<td data-label="Thành phần">Kết quả</td>
+<td data-label="Từ khóa khởi đầu">unaided exam, independent performance, post-test, transfer</td>
+<td data-label="Quyết định khi đọc">Xác minh có được dùng AI khi làm bài đo hay không, đề tương đương hay đề mới, đo ngay hay sau một khoảng thời gian</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chuỗi đề xuất cho cơ sở dữ liệu hỗ trợ toán tử và ngoặc.</strong> Từng khối dưới đây là một lượt tìm riêng.</p>
+<pre><code class="language-text">("self-assessment" OR "self-evaluation") AND ("self-regulated learning" OR feedback)
+("generative AI" OR "AI tutor" OR "GPT-4") AND (math OR mathematics)
+</code></pre>
+<p>Dùng OR cho cách gọi tương đương và AND để giao các khái niệm. Xem từ khóa chuẩn của cơ sở dữ liệu rồi tra lại. Bản ghi <a href="https://eric.ed.gov/?id=EJ1376234" rel="noopener" target="_blank">ERIC EJ1376234</a> dùng thuật ngữ <em>Self Evaluation (Individuals)</em> cho một bài có <em>self-assessment</em> trong tiêu đề. Thử giữ nhóm đối chứng và điều kiện kiểm tra ở khâu đọc nếu bản tóm tắt thiếu chi tiết. Khi quá nhiều nhiễu, thêm một khối cấp học hoặc giới hạn trường tiêu đề và tóm tắt. Khi bài phù hợp đã biết không xuất hiện, bỏ từng điều kiện, thử từ khác rồi kiểm tra cơ sở dữ liệu có lập chỉ mục bài đó không. Xem <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04" rel="noopener" target="_blank">Cochrane, mục 4.4.2–4.4.5</a> và <a href="https://researchguides.library.wisc.edu/c.php?g=1450748&amp;p=10782873" rel="noopener" target="_blank">hướng dẫn tìm của thư viện UW–Madison</a>.</p>
+<h4 id="tra-cuu-3">Một lượt tra cứu thực tế có thể lặp lại</h4>
+<p>Ngày 13/12/2026, truy vấn web giới hạn tên miền ERIC sau đây trả về <a href="https://eric.ed.gov/?id=EJ1376234" rel="noopener" target="_blank">bản ghi EJ1376234</a>.</p>
+<pre><code class="language-text">site:eric.ed.gov "The effect of self-assessment on academic performance and the role of explicitness" Yan
+</code></pre>
+<p>Bản ghi xác nhận Yan, Wang, Boud và Lao, năm 2023, tập 48, số 1, trang 1–15. Bài này giúp tìm hiểu cách tổng hợp nghiên cứu tự đánh giá ở bậc đại học. Với câu hỏi trực tiếp về AI trong toán phổ thông, xếp bài vào nguồn nền tảng. Đây là lượt tìm lại một bài đã biết bằng công cụ web. Không suy ra số bài trong ERIC hay độ bao phủ của một chiến lược tìm theo chủ đề.</p>
+<p><strong>Nhật ký tối thiểu, mỗi lượt một dòng.</strong> Ghi mã lượt, người chạy, ngày giờ, cơ sở dữ liệu và giao diện, chuỗi nguyên văn, trường tìm, bộ lọc kèm lý do, số kết quả báo trên màn hình, số đã xuất, tệp xuất, điều chỉnh cho lượt sau. Giữ riêng tệp gốc trước khi gộp. Nếu bộ máy không trả tổng số ổn định, ghi “không xác định” và mô tả chính xác phạm vi đã xem. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7839230/" rel="noopener" target="_blank">PRISMA-S, bảng 1</a> có thêm các mục về cập nhật, phản biện chiến lược và loại trùng.</p>
+<h3 id="tra-cuu-4">3. Dựng lịch sử theo quan hệ có bằng chứng</h3>
+<ol>
+<li><strong>Chọn bài mốc vì nội dung.</strong> Đọc <a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2019.00087/pdf#page=1" rel="noopener" target="_blank">Andrade (2019), trang 1</a>. Bài tổng quan này giúp tách tự chấm điểm khỏi tự đánh giá để điều chỉnh việc học.</li>
+<li><strong>Dò ngược.</strong> Trong PDF, tìm “Macfarlane-Dick”. Trang 9 giải thích liên hệ giữa tự đánh giá và tự điều chỉnh. Trang 12 ghi tài liệu gốc. Đối chiếu <a href="https://doi.org/10.1080/03075070600572090" rel="noopener" target="_blank">Nicol và Macfarlane-Dick (2006)</a> với <a href="https://eric.ed.gov/?id=EJ734529" rel="noopener" target="_blank">ERIC EJ734529</a>. Ghi hành động của Andrade khi dẫn nguồn, ở đây là dùng một lập luận lý thuyết.</li>
+<li><strong>Dò xuôi.</strong> Đưa nhan đề Andrade vào Google Scholar, đặt trong dấu ngoặc kép. Chọn <em>Cited by</em>, thử tìm tên Yan trong kết quả. Nếu giao diện không trả bài, tra riêng nhan đề Yan ở lượt trên và kiểm tra bản gốc. Trong <a href="https://doi.org/10.1080/02602938.2021.2012644" rel="noopener" target="_blank">Yan và cộng sự (2023)</a>, trang in 2 (trang PDF 3 của bản kèm bìa) bàn về những cách hiểu tự đánh giá và dẫn Andrade. Trang in 13 (PDF 14) có mục tài liệu tương ứng. <a href="https://scholar.google.com/intl/en/scholar/help.html" rel="noopener" target="_blank">Google Scholar Help</a> phân biệt bài trích dẫn và bài tương tự.</li>
+<li><strong>Tìm ngoài mạng trích dẫn.</strong> Dùng thuật ngữ khác, tác giả khác và cơ sở dữ liệu chuyên ngành. Một mạng trích dẫn có thể bỏ sót nhóm nghiên cứu dùng cách gọi khác. Nếu hai bài chỉ gần nhau về chủ đề, ghi “cùng vấn đề” thay vì vẽ mũi tên trích dẫn.</li>
+<li><strong>Ghi vòng tìm.</strong> Mỗi dòng có bài mốc, hướng, nguồn, ngày, vòng, bài tìm thấy, quyết định, lý do và vị trí dẫn nguồn. Trong tổng quan hệ thống có dùng truy vết bổ sung, <a href="https://www.bmj.com/content/385/bmj-2023-078384" rel="noopener" target="_blank">TARCiS, khuyến nghị 4 và 8</a> đề xuất dùng toàn bộ bài đủ điều kiện sau tìm chính làm mốc, cân nhắc vòng kế nếu xuất hiện tài liệu mới đủ điều kiện. Giải thích nếu chọn tập con hoặc dừng sớm.</li>
+</ol>
+<p><strong>Đọc đúng chiều.</strong> Theo thời gian, người học gặp Nicol và Macfarlane-Dick (2006), Andrade (2019), rồi Yan và cộng sự (2023). Theo chiều “bài A trích bài B”, Yan → Andrade → Nicol và Macfarlane-Dick. Hướng mũi tên phải có chú giải. Không tự suy ra tác giả sau đồng ý với tác giả trước.</p>
+<p><strong>Bẫy có thật.</strong> Trong bản PDF Yan được đối chiếu, trang in 13 ghi “4: 4” cạnh mục Andrade. <a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2019.00087/full" rel="noopener" target="_blank">Bản xuất bản của Frontiers</a> ghi tập 4, bài 87. DOI trùng khớp. Hãy lưu số bài 87 theo nguồn gốc và ghi lý do sửa. Trang bìa Yan còn ghi ngày đăng trực tuyến 26/12/2021, trong khi số tạp chí mang năm 2023. Lưu hai trường riêng và nêu quy ước năm trên đồ thị.</p>
+<p><strong>Từ ba đến năm tuyến.</strong> Bắt đầu với ba tuyến gồm giàn giáo học tập, theo dõi nhận thức và đánh giá, cùng nghiên cứu về AI. Để nhìn rõ cách người học tự giám sát khác với cách giáo viên đánh giá và phản hồi, tách tuyến thứ hai thành hai tuyến. Để phân biệt khung lý luận với kết quả thực nghiệm, tiếp tục tách tuyến AI thành vai trò của AI và thử nghiệm gia sư AI. Giữ nguyên mã bài trong cả ba cách nhìn. Mỗi bài có một vị trí chính trên hình dù có thể liên quan đến nhiều tuyến. Đây là cách sắp xếp của người soạn. Khi kết quả phân cụm bằng phần mềm khác với cách chia ban đầu, đọc lại bằng chứng cho từng liên hệ.</p>
+<h3 id="tra-cuu-5">4. Lấy toàn văn rồi xác minh</h3>
+<div class="tablewrap"><table><colgroup><col style="width:21%"/><col style="width:47%"/><col style="width:32%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Tình huống</th>
+<th scope="col">Thao tác cụ thể</th>
+<th scope="col">Bằng chứng để lưu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tình huống">Có DOI</td>
+<td data-label="Thao tác cụ thể">Mở đường dẫn DOI. Đối chiếu tác giả, tiêu đề và nơi công bố. Tìm <em>Download PDF</em> hoặc <em>Full text</em></td>
+<td data-label="Bằng chứng để lưu">DOI, URL nguồn, ngày lấy, phiên bản</td>
+</tr>
+<tr>
+<td data-label="Tình huống">Chỉ có nhan đề</td>
+<td data-label="Thao tác cụ thể">Tìm nguyên nhan đề trong ngoặc kép, thêm tên tác giả khi có nhiều bài cùng tên. Kiểm tra cả năm trực tuyến và năm vào số</td>
+<td data-label="Bằng chứng để lưu">Bản ghi, liên kết và điểm còn nghi vấn</td>
+</tr>
+<tr>
+<td data-label="Tình huống">Cần thuê bao</td>
+<td data-label="Thao tác cụ thể">Kiểm tra liên kết thư viện trường, mục PDF, <em>All versions</em> và kho cơ quan tác giả. Nếu vẫn thiếu, hỏi thư viện về dịch vụ cung cấp tài liệu hoặc xin tác giả bản được phép chia sẻ</td>
+<td data-label="Bằng chứng để lưu">Tuyến đã thử, trạng thái yêu cầu, ngày cần kiểm lại</td>
+</tr>
+<tr>
+<td data-label="Tình huống">Có tệp PDF</td>
+<td data-label="Thao tác cụ thể">Mở tệp, kiểm tra đầu bài, mục phương pháp, bảng cần dùng và phần cuối. Phân biệt toàn văn, phụ lục, thông báo đính chính, bản xem trước</td>
+<td data-label="Bằng chứng để lưu">Tên tệp, trang in, trang PDF, bảng hoặc mục, ghi chú thiếu trang</td>
+</tr>
+<tr>
+<td data-label="Tình huống">Có nhiều phiên bản</td>
+<td data-label="Thao tác cụ thể">Ghi bản thảo trước phản biện, bản tác giả được chấp nhận sau phản biện, hoặc bản do nhà xuất bản phát hành. So lại câu và số liệu cần trích</td>
+<td data-label="Bằng chứng để lưu">Phiên bản thực đọc và đường dẫn đến bản xuất bản nếu có</td>
+</tr>
+<tr>
+<td data-label="Tình huống">Có thông báo sửa hoặc rút</td>
+<td data-label="Thao tác cụ thể">Mở thông báo trên trang nhà xuất bản hoặc Crossmark. Ghi phạm vi ảnh hưởng. Nếu bài bị rút, dừng dùng kết quả ấy làm căn cứ và rà lại nhận định liên quan</td>
+<td data-label="Bằng chứng để lưu">DOI thông báo, ngày, nội dung thay đổi và quyết định</td>
+</tr>
+<tr>
+<td data-label="Tình huống">Mới đọc tóm tắt</td>
+<td data-label="Thao tác cụ thể">Giữ trạng thái “chưa lấy được toàn văn”. Không điền các trường chưa thấy hoặc gán lý do loại về nội dung</td>
+<td data-label="Bằng chứng để lưu">Nguồn đã xem và việc cần xác minh</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đối chiếu <a href="https://scholar.google.com/intl/en/scholar/help.html" rel="noopener" target="_blank">Google Scholar về truy cập</a>, <a href="https://researchguides.library.wisc.edu/literature_review/article_screening" rel="noopener" target="_blank">dịch vụ lấy bài tại UW–Madison</a>, <a href="https://www.bodleian.ox.ac.uk/open-research/open-access-publishing/faqs" rel="noopener" target="_blank">giải thích phiên bản của Bodleian, Oxford</a> và <a href="https://www.crossref.org/services/crossmark/" rel="noopener" target="_blank">Crossmark</a>. Dịch vụ thư viện tùy cơ sở. Khi không có nút Crossmark, kiểm tra trực tiếp trang bài và tra DOI kèm từ “correction” và “retraction”.</p>
+<p><strong>Thực hành tải ngay.</strong> Mở <a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2019.00087/full" rel="noopener" target="_blank">trang Andrade</a> rồi chọn <em>Download PDF</em>, hoặc <a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2019.00087/pdf" rel="noopener" target="_blank">mở bản PDF</a>. Lưu tệp bằng biểu tượng tải của trình duyệt. Mở lại từ máy. Bản đã kiểm có 13 trang, tên Heidi L. Andrade, DOI 10.3389/feduc.2019.00087, tập 4 bài 87. Đi tới trang 9 và tìm đoạn đã dùng ở bước dò ngược. Một cái tên tệp gợi nhớ là <code>Andrade_2019_Self-assessment_VoR.pdf</code>.</p>
+<p><strong>Thực hành đính chính.</strong> Đọc <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/" rel="noopener" target="_blank">bài gốc Bastani và cộng sự</a> rồi mở <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12403119/" rel="noopener" target="_blank">thông báo sửa ngày 20/08/2025</a>. Thông báo sửa đơn vị công tác của Osbert Bastani. Giữ bản ghi bài chính, liên kết thông báo và ghi rằng lần sửa này không thay đổi kết quả. Nếu lần sửa khác đụng tới bảng số liệu, trích xuất lại và cập nhật cả văn bản lẫn đồ thị liên quan.</p>
+<h3 id="tra-cuu-6">5. Giữ được quan hệ giữa tệp, bài và nghiên cứu</h3>
+<ol>
+<li>Trong <a href="https://www.zotero.org/support/adding_items_to_zotero" rel="noopener" target="_blank">Zotero</a>, dùng Connector từ trang bài của nhà xuất bản hoặc thêm bằng DOI. Kiểm tra tên tác giả, thứ tự, năm, nhan đề, tập, số, trang hoặc mã bài và DOI. Nếu PDF đang đứng riêng, tạo bản ghi cha hoặc kéo vào bản ghi đã xác minh.</li>
+<li>Giữ tệp xuất gốc của từng nguồn. Trong <em>Duplicate Items</em>, so sánh trước khi gộp, chọn trường chính xác rồi dùng <em>Merge</em>. <a href="https://www.zotero.org/support/duplicate_detection" rel="noopener" target="_blank">Tài liệu Zotero</a> giải thích cách gộp để giữ nhãn và bộ sưu tập.</li>
+<li>Gán mã bản ghi thư mục, mã báo cáo và mã nghiên cứu riêng. Một bài xuất hiện ở hai cơ sở dữ liệu tạo ra hai bản ghi cần khử trùng. Một báo cáo ban đầu và một bài theo dõi cùng mẫu có thể cần giữ cả hai nhưng liên kết chung mã nghiên cứu. So tác giả, địa điểm, giai đoạn, cỡ mẫu, đặc điểm can thiệp và mã đăng ký nếu có. Xem <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04" rel="noopener" target="_blank">Cochrane, mục 4.6.1–4.6.2</a>.</li>
+<li>Thử tiêu chí sàng lọc trên cả trường hợp rõ ràng và khó quyết định. Đọc nhan đề, tóm tắt rồi toàn văn. Ghi lý do loại chính và tách tài liệu chưa lấy được. Với tổng quan can thiệp Cochrane, ít nhất hai người đánh giá độc lập ở quyết định cuối dựa trên toàn văn, có cách xử lý bất đồng định trước. <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04" rel="noopener" target="_blank">Cochrane, mục 4.6.4</a> phân biệt yêu cầu này với vòng sơ loại. <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram" rel="noopener" target="_blank">Lưu đồ PRISMA</a> giúp đối chiếu số bản ghi, báo cáo và nghiên cứu.</li>
+</ol>
+<h3 id="tra-cuu-7">6. Kiểm tra AI bằng một trường hợp có đáp án đối chiếu</h3>
+<p><strong>Đề nghị AI thực hiện trên đoạn trích được phép sử dụng</strong></p>
+<blockquote>
+<p>Chỉ dùng phần phương pháp và bảng kết quả tôi cung cấp. Tạo một hàng cho từng nhóm ở từng thời điểm. Tách công cụ được phép dùng lúc luyện tập và lúc kiểm tra. Ghi đối chứng, thước đo, chiều khác biệt và vị trí trong nguồn. Ô thiếu ghi “chưa thấy”. Đánh dấu mọi suy luận vượt ngoài phần trích. Đề xuất một cách đọc khác mà tôi phải kiểm tra.</p>
+</blockquote>
+<p><strong>Người đọc đối chiếu.</strong> Trong <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/" rel="noopener" target="_blank">Bastani và cộng sự, bảng 1 và phần Results</a>, tách GPT Base và GPT Tutor, tách giai đoạn luyện tập và thi. Nhóm GPT Base có điểm luyện tập cao hơn nhóm đối chứng nhưng điểm thi khi tự làm thấp hơn. So sánh này không cho phép suy rộng rằng mọi gia sư AI đều làm giảm khả năng học hay rằng nghiên cứu đã đo được độ bền sau nhiều tháng.</p>
+<p><strong>Phép thử phát hiện AI đổi đơn vị.</strong> Đọc hàng GPT Base và hàng trung bình nhóm đối chứng trong <a href="https://doi.org/10.1073/pnas.2422633122" rel="noopener" target="_blank">bảng 1, trang 4</a>. Hệ số chênh lệch được ước lượng trên thang điểm 0–1. Chia từng hệ số cho trung bình đối chứng <strong>cùng cột</strong> để tính mức chênh lệch tương đối mà tác giả trình bày.</p>
+<div class="tablewrap"><table><colgroup><col style="width:17%"/><col style="width:12%"/><col style="width:17%"/><col style="width:21%"/><col style="width:33%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Phép đo</th>
+<th scope="col" style="text-align: right;">Hệ số</th>
+<th scope="col" style="text-align: right;">Trung bình đối chứng</th>
+<th scope="col" style="text-align: right;">Theo điểm phần trăm</th>
+<th scope="col" style="text-align: right;">Theo phần trăm tương đối</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phép đo">Luyện tập</td>
+<td data-label="Hệ số" style="text-align: right;">+0,137</td>
+<td data-label="Trung bình đối chứng" style="text-align: right;">0,284</td>
+<td data-label="Theo điểm phần trăm" style="text-align: right;">+13,7</td>
+<td data-label="Theo phần trăm tương đối" style="text-align: right;">100 × 0,137 / 0,284 ≈ +48%</td>
+</tr>
+<tr>
+<td data-label="Phép đo">Thi độc lập</td>
+<td data-label="Hệ số" style="text-align: right;">−0,054</td>
+<td data-label="Trung bình đối chứng" style="text-align: right;">0,321</td>
+<td data-label="Theo điểm phần trăm" style="text-align: right;">−5,4</td>
+<td data-label="Theo phần trăm tương đối" style="text-align: right;">100 × (−0,054) / 0,321 ≈ −17%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nếu AI nói “điểm thi của chính nhóm này giảm 17 điểm phần trăm sau luyện tập”, có hai lỗi. AI đã đổi phép so sánh giữa các nhóm thành so sánh trước và sau trong một nhóm, đồng thời đổi phần trăm tương đối thành điểm phần trăm. Ghi lại cả hai lỗi trong nhật ký kiểm chứng.</p>
+<p><strong>Câu hỏi để chuyển sang thiết kế nghiên cứu.</strong> Nếu muốn biết sau một tuần người học có tự giải được bài mới không, cần tìm tiếp nghiên cứu có lần đo trễ và mô tả rõ điều kiện tự làm. Sau đó mới cân nhắc thiết kế thu thập dữ liệu. Việc một bài chưa đo kết quả ấy chưa chứng minh cả lĩnh vực thiếu bằng chứng.</p>
+<p><strong>Điều kiện hoàn thành.</strong> Đổi hồ sơ cho bạn học. Người kiểm cần tìm lại được bài từ nhật ký, mở đúng phiên bản, chỉ đúng vị trí của quan hệ trích dẫn, giải thích điều đã sửa trong bản ghi và khoanh một kết luận mà dữ liệu hiện có chưa hỗ trợ. Nếu thiếu một mắt xích, quay lại đúng bước đó trước khi viết đoạn tổng quan.</p><div class="footlinks"><a href="#top">↑ Mục lục</a><a href="#vong-doi">Thiết kế và thực hiện →</a></div></section><section id="vong-doi" data-name="Thiết kế và thực hiện" data-summary="So sánh phương pháp, bảo vệ người tham gia và đọc hồ sơ một dự án thật."><div class="eyebrow chapter-mark">Phần 03 · Thiết kế và thực hiện</div><h2>Vòng đời nghiên cứu giáo dục và khoa học xã hội</h2>
+<p><em>Đối chiếu nguồn ngày 13/12/2026. Các tiêu chí chuyển bước dưới đây là đề xuất cho người học. Mỗi tổ chức chỉ quy định hoặc khuyến nghị trong phạm vi hoạt động của mình.</em></p>
+<p><strong>Quyết định đầu tiên là xác định mình muốn biết điều gì.</strong> Nếu học sinh làm bài tốt hơn khi có AI, ta vẫn chưa biết các em có thể giải một bài mới khi tự làm hay không. Để trả lời câu sau, người nghiên cứu phải tìm các công trình có phép đo độc lập, đọc cách đo và xác định nhóm so sánh. Một xuất phát điểm như vậy cho người học lý do để truy lịch sử, lấy đúng toàn văn và đọc phần phương pháp trước khi chọn đề tài.</p>
+<h3 id="vong-doi-1">1. Năm góc nhìn bổ sung cho nhau</h3>
+<div class="tablewrap"><table><colgroup><col style="width:25%"/><col style="width:34%"/><col style="width:41%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Bên thực hiện và nguồn gốc</th>
+<th scope="col">Họ quyết định điều gì?</th>
+<th scope="col">Cách vận dụng và giới hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bên thực hiện và nguồn gốc"><a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/evaluation/process-and-people/pipeline-of-eef-trials/" rel="noopener" target="_blank">Education Endowment Foundation (EEF) • các giai đoạn đánh giá</a> và <a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/evaluation/process-and-people" rel="noopener" target="_blank">cách tổ chức đánh giá</a></td>
+<td data-label="Họ quyết định điều gì?">Khi nào một chương trình đủ căn cứ để thử, đánh giá tác động hoặc nhân rộng? EEF xem xét nhu cầu, cơ chế dự kiến, khả năng triển khai và chi phí. Từ thử nghiệm thí điểm, các nhóm đánh giá độc lập xem xét cả kết quả và cách thực hiện.</td>
+<td data-label="Cách vận dụng và giới hạn">Phân biệt phát triển ý tưởng, thử tính khả thi và ước lượng tác động. Giai đoạn phát triển sớm sử dụng phản hồi do chính bên phát triển thu thập. Không áp số trường trong một đợt tài trợ của EEF làm cỡ mẫu mặc định.</td>
+</tr>
+<tr>
+<td data-label="Bên thực hiện và nguồn gốc"><a href="https://www.bera.ac.uk/publication/ethical-guidelines-for-educational-research-fifth-edition-2024-online" rel="noopener" target="_blank">British Educational Research Association (BERA) • hướng dẫn đạo đức 2024, đoạn 8–11, 31–32, 39–40</a></td>
+<td data-label="Họ quyết định điều gì?">Người tham gia có hiểu việc sử dụng thông tin, có thể tự nguyện từ chối và thay đổi quyết định không? Việc báo cáo có làm lộ danh tính trong một lớp nhỏ không?</td>
+<td data-label="Cách vận dụng và giới hạn">Tách sự cho phép của nhà trường khỏi quyết định của từng người. Xem quy trình của cơ sở nghiên cứu và nơi thu thập dữ liệu. Hướng dẫn nghề nghiệp của Anh không thay cho thủ tục tại Việt Nam.</td>
+</tr>
+<tr>
+<td data-label="Bên thực hiện và nguồn gốc"><a href="https://ukdataservice.ac.uk/learning-hub/data-producer-support/planning-and-governing-research-data/planning/data-management-planning/" rel="noopener" target="_blank">UK Data Service • kế hoạch dữ liệu</a> và <a href="https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/documenting-and-describing-data/data-leveldocumentation/" rel="noopener" target="_blank">mô tả dữ liệu</a></td>
+<td data-label="Họ quyết định điều gì?">Ai giữ dữ liệu, ai được đọc, biến được tạo thế nào, người khác hiểu được bộ dữ liệu đến đâu? Kế hoạch cần được cập nhật từ khi thiết kế đến khi lưu trữ.</td>
+<td data-label="Cách vận dụng và giới hạn">Bảng điểm cần đơn vị, phạm vi, mã thiếu và công thức. Bản ghi phỏng vấn cần ngữ cảnh, vai người nói, cách chép và xử lý dấu hiệu nhận dạng. Quyền truy cập tùy từng loại tư liệu.</td>
+</tr>
+<tr>
+<td data-label="Bên thực hiện và nguồn gốc"><a href="https://www.cos.io/initiatives/prereg" rel="noopener" target="_blank">Center for Open Science (COS) • đăng ký trước</a>, <a href="https://www.cos.io/initiatives/registered-reports" rel="noopener" target="_blank">Registered Reports</a> và <a href="https://www.cos.io/initiatives/top-guidelines" rel="noopener" target="_blank">TOP</a></td>
+<td data-label="Họ quyết định điều gì?">Khi nào tác giả đề ra giả thuyết, biết kết quả hoặc đổi lựa chọn phân tích? Nhóm khác kiểm tra được bao nhiêu?</td>
+<td data-label="Cách vận dụng và giới hạn">Dự án trên Open Science Framework (OSF) có thể tiếp tục thay đổi. Bản đăng ký lưu kế hoạch tại một thời điểm. Với Registered Reports, tạp chí còn phản biện kế hoạch trước khi biết kết quả và có thể chấp thuận về nguyên tắc.</td>
+</tr>
+<tr>
+<td data-label="Bên thực hiện và nguồn gốc"><a href="https://apastyle.apa.org/jars/" rel="noopener" target="_blank">American Psychological Association (APA) • JARS</a> và <a href="https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai" rel="noopener" target="_blank">hướng dẫn khai báo AI</a></td>
+<td data-label="Họ quyết định điều gì?">Bản thảo có cung cấp đủ thông tin để thẩm định phương pháp, diễn giải và vai trò của AI không?</td>
+<td data-label="Cách vận dụng và giới hạn">Dùng bảng kiểm phù hợp với loại nghiên cứu từ lúc viết đề cương. Kiểm tra lại hướng dẫn của tạp chí đích trước khi nộp. Việc điền đủ một bảng kiểm chưa chứng minh kết quả đáng tin.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="vong-doi-2">2. Từ vấn đề đến bằng chứng có thể kiểm tra</h3>
+<p>Các bước dưới đây mô tả một dự án thực nghiệm hoặc quan sát. Có thể quay lại bước trước khi phát hiện phép đo sai, mẫu không tiếp cận được hoặc giả định ban đầu thiếu căn cứ. Nếu thay đổi sau khi đã xem kết quả, giữ lại cả quyết định cũ, quyết định mới, thời điểm và lý do.</p>
+<h4 id="vong-doi-3">2.1. Từ điều quan sát được đến câu hỏi có thể trả lời</h4>
+<ol>
+<li><strong>Ghi lại quyết định thực tế.</strong> Ai cần kết quả này, họ đang có những lựa chọn nào và bằng chứng nào có thể làm họ đổi ý? Chẳng hạn, giáo viên đang cân nhắc cho học sinh nhận gợi ý từng bước hay xem lời giải mẫu khi luyện tập. Tách mô tả hiện tượng khỏi giải thích ban đầu. Sản phẩm là một đoạn nêu người dùng, bối cảnh, khó khăn và quyết định dự kiến. <a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/evaluation/process-and-people/pipeline-of-eef-trials/" rel="noopener" target="_blank">EEF • tiêu chí lựa chọn chương trình</a>.</li>
+<li><strong>Tìm cách người đi trước gọi tên và đo vấn đề.</strong> Với từng nhánh lịch sử, lấy một bài làm điểm xuất phát, mở tài liệu được trích và các bài trích lại nó. Ghi năm, khái niệm, mẫu, hoạt động, phép đo, thời điểm và hạn chế. Đối chiếu toàn văn để phân biệt điểm bài làm khi còn công cụ với năng lực khi tự làm. Nếu mới biết tiêu đề hoặc tóm tắt, đánh dấu chờ đọc. <a href="https://scholar.google.com/intl/en-US/scholar/help.html" rel="noopener" target="_blank">Google Scholar • tìm bài liên quan và các phiên bản</a>.</li>
+<li><strong>Kiểm tra khoảng trống.</strong> Tìm cả cách giải thích trái với dự đoán. Phân biệt thiếu bằng chứng, bằng chứng mâu thuẫn, thước đo chưa phù hợp và kết quả chưa rõ khả năng áp dụng sang bối cảnh khác. Chỉ dùng kết luận có phạm vi, chẳng hạn “Trong nhóm bài đã kiểm tra, các phép đo khi rút hỗ trợ còn khác nhau”. Ghi cụ thể nguồn nào làm thay đổi nhận định ban đầu. <a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/evaluation/process-and-people/pipeline-of-eef-trials/" rel="noopener" target="_blank">EEF • mối liên hệ giữa cơ chế, bằng chứng và đối tượng</a>.</li>
+<li><strong>Cố định câu hỏi cho đợt nghiên cứu này.</strong> Nêu đối tượng, điều kiện, kết quả, thời điểm và điều kiện so sánh nếu cần. Minh họa cho nghiên cứu tác động, “Ở học sinh lớp 10, gợi ý từng bước khi luyện đại số có làm thay đổi điểm bài mới tự giải sau một tuần so với lời giải mẫu không?” Nêu cơ chế dự kiến và một diễn biến có thể làm cơ chế ấy khó đứng vững. <a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/apply-for-funding/funding-faqs/" rel="noopener" target="_blank">EEF • cách chọn đối chứng</a>.</li>
+</ol>
+<p><strong>Điều kiện để chuyển bước.</strong> Có thể chỉ ra ít nhất một quan sát có giá trị phân biệt các cách giải thích. Nếu mục đích là khám phá trải nghiệm, nêu rõ trải nghiệm của ai, trong hoàn cảnh nào và vì sao cần lời kể trực tiếp.</p>
+<h4 id="vong-doi-4">2.2. Chọn thiết kế theo kết luận muốn bảo vệ</h4>
+<p>Các ví dụ trong bảng là phương án giả định cho cùng một vấn đề. Người học chọn nhánh phù hợp trước khi cân nhắc phần mềm.</p>
+<div class="tablewrap"><table><colgroup><col style="width:17%"/><col style="width:29%"/><col style="width:27%"/><col style="width:27%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Câu hỏi</th>
+<th scope="col">Cách tạo bằng chứng</th>
+<th scope="col">Điều phải kiểm tra</th>
+<th scope="col">Phạm vi kết luận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Câu hỏi">Học sinh dùng dạng gợi ý nào, thường xuyên đến đâu?</td>
+<td data-label="Cách tạo bằng chứng">Khảo sát hoặc nhật ký với khoảng thời gian xác định, nêu khung lấy mẫu và cách tính tỉ lệ.</td>
+<td data-label="Điều phải kiểm tra">Đơn vị là lượt hỏi hay học sinh? Ai không trả lời? Mẫu có đại diện cho nhóm cần nói tới?</td>
+<td data-label="Phạm vi kết luận">Tần suất trong phạm vi mẫu hoặc tổng thể có căn cứ suy rộng. <a href="https://apastyle.apa.org/jars/quant-table-1.pdf#page=2" rel="noopener" target="_blank">JARS–Quant, bảng 1</a>.</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Hỏi AI nhiều có đi cùng điểm tự làm thấp hơn?</td>
+<td data-label="Cách tạo bằng chứng">Quan sát mức sử dụng, điểm trước khi học, điểm sau khi học và các yếu tố gây nhiễu có cơ sở lý thuyết.</td>
+<td data-label="Điều phải kiểm tra">Học sinh đang gặp khó có thể chủ động hỏi nhiều hơn. Ghi thứ tự thời gian, sai số đo và yếu tố còn thiếu.</td>
+<td data-label="Phạm vi kết luận">Mối liên hệ có điều kiện. Riêng việc điều chỉnh vài biến chưa loại trừ quan hệ ngược chiều. <a href="https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf?v=1797076314#page=31" rel="noopener" target="_blank">NFER, tr. 30, ví dụ về tần suất tự chọn</a>.</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Gợi ý từng bước thay đổi điểm tự giải ra sao?</td>
+<td data-label="Cách tạo bằng chứng">So sánh hai điều kiện. Nếu khả thi, phân ngẫu nhiên người học hoặc lớp. Nếu dùng thiết kế bán thực nghiệm, trình bày giả định giúp nhóm so sánh đại diện cho điều có thể xảy ra nếu không can thiệp.</td>
+<td data-label="Điều phải kiểm tra">Đơn vị phân nhóm, khả năng lẫn điều kiện, khác biệt ban đầu, mất mẫu, mức thực hiện, phép đo độc lập. Tính đến sự phụ thuộc giữa học sinh cùng lớp.</td>
+<td data-label="Phạm vi kết luận">Ước lượng tác động trong điều kiện xác định nếu thiết kế và việc thực hiện bảo vệ được so sánh đó. <a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/apply-for-funding/funding-faqs/" rel="noopener" target="_blank">EEF • đánh giá tác động</a>.</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Khi nào người học quyết định bỏ gợi ý và tự làm?</td>
+<td data-label="Cách tạo bằng chứng">Chọn có chủ đích những trường hợp khác nhau. Phỏng vấn về một tình huống cụ thể, đọc nhật ký nếu được phép, ghi phản tư về ảnh hưởng của người hỏi.</td>
+<td data-label="Điều phải kiểm tra">Giải thích cách lựa chọn và dừng thu thập. Cho thấy quá trình từ đoạn lời kể đến mã và chủ đề, kể cả trường hợp khác biệt. Chọn cách kiểm tra phù hợp với truyền thống nghiên cứu.</td>
+<td data-label="Phạm vi kết luận">Diễn giải có ngữ cảnh. Không quy đổi vài trường hợp thành tỉ lệ toàn trường. <a href="https://apastyle.apa.org/jars/qual-table-1.pdf" rel="noopener" target="_blank">JARS–Qual, bảng 1</a>.</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Vì sao một số em tự giải tốt hơn dù cùng kiểu gợi ý?</td>
+<td data-label="Cách tạo bằng chứng">Thiết kế hỗn hợp tuần tự. Dùng kết quả định lượng để chọn trường hợp phỏng vấn, rồi ghép kết quả cùng một bảng theo câu hỏi.</td>
+<td data-label="Điều phải kiểm tra">Nêu lý do cần hai nguồn, thời điểm kết nối, người có đủ hai loại dữ liệu và nơi kết quả trái chiều.</td>
+<td data-label="Phạm vi kết luận">Nêu phần lời kể giúp giải thích, phần còn bất định và giả thuyết cần nghiên cứu tiếp. <a href="https://www.apa.org/pubs/journals/releases/amp-amp0000151.pdf#page=16" rel="noopener" target="_blank">APA • MMARS, bảng 3</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nếu dùng dữ liệu sẵn có</strong>, kiểm tra giấy phép, mục đích thu thập ban đầu, đối tượng, đợt khảo sát, trọng số, bộ câu hỏi và mã thiếu. Ghi rõ đã biết gì về dữ liệu trước khi lập kế hoạch. Nếu đã xem quan hệ chính, đánh dấu kết quả khám phá và tìm dữ liệu độc lập để kiểm tra tiếp. <a href="https://www.cos.io/initiatives/prereg" rel="noopener" target="_blank">COS • dữ liệu sẵn có</a> và <a href="https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/documenting-and-describing-data/data-leveldocumentation/" rel="noopener" target="_blank">UK Data Service • mô tả biến</a>.</p>
+<p><strong>Nếu tổng hợp nghiên cứu có sẵn</strong>, đơn vị cần quản lý có thể là một nghiên cứu được công bố qua nhiều tài liệu. Chuyển sang kế hoạch tìm, sàng lọc, thẩm định, trích xuất và tổng hợp theo loại tổng quan đã chọn. <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04" rel="noopener" target="_blank">Cochrane Handbook, chương 4</a>.</p>
+<h4 id="vong-doi-5">2.3. Trước khi tiếp xúc người tham gia hoặc mở dữ liệu</h4>
+<div class="tablewrap"><table><colgroup><col style="width:16%"/><col style="width:50%"/><col style="width:34%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Quyết định</th>
+<th scope="col">Hồ sơ cần có</th>
+<th scope="col">Khi nào cần quay lại?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Quyết định">Phép đo</td>
+<td data-label="Hồ sơ cần có">Lập bảng khái niệm → chỉ báo → công cụ → người chấm → thời điểm → cách tính. Ghi cơ sở về độ tin cậy và giá trị của cách diễn giải điểm trong nhóm này. <a href="https://apastyle.apa.org/jars/quant-table-1.pdf#page=2" rel="noopener" target="_blank">JARS–Quant, tr. 2</a>.</td>
+<td data-label="Khi nào cần quay lại?">Bài kiểm tra lặp lại đúng lời giải đã xem, trong khi câu hỏi đề cập khả năng vận dụng sang bài mới.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Chọn mẫu</td>
+<td data-label="Hồ sơ cần có">Nêu nhóm đích, cách tuyển, tiêu chí chọn/loại và phân tích ở cấp nào. Với định lượng, giải thích độ chính xác cần có hoặc công suất, mức tác động đáng quan tâm, thiết kế cụm và hao hụt. Với định tính, giải thích sự đa dạng và độ sâu thông tin cần thiết. <a href="https://apastyle.apa.org/jars/quant-table-1.pdf#page=2" rel="noopener" target="_blank">JARS–Quant</a> và <a href="https://apastyle.apa.org/jars/qual-table-1.pdf#page=2" rel="noopener" target="_blank">JARS–Qual</a>.</td>
+<td data-label="Khi nào cần quay lại?">Mẫu khả thi chỉ trả lời được câu hỏi mô tả. Điều chỉnh mục tiêu hoặc phạm vi trước khi tuyển thêm.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Đạo đức và dữ liệu</td>
+<td data-label="Hồ sơ cần có">Xác định thủ tục xét duyệt, quyền truy cập, cách giải thích bằng ngôn ngữ phù hợp lứa tuổi, phương án tham gia tự nguyện, quyền rút và giới hạn bảo mật. Tách khóa định danh, phân quyền, ấn định thời hạn lưu và cách chia sẻ. <a href="https://www.bera.ac.uk/publication/ethical-guidelines-for-educational-research-fifth-edition-2024-online" rel="noopener" target="_blank">BERA</a> và <a href="https://ukdataservice.ac.uk/learning-hub/data-producer-support/planning-and-governing-research-data/planning/data-management-planning/" rel="noopener" target="_blank">UK Data Service</a>.</td>
+<td data-label="Khi nào cần quay lại?">Người dạy cũng chấm điểm và học sinh có thể cảm thấy bị ép. Hoãn tuyển cho đến khi có cách xử lý và đáp ứng thủ tục áp dụng, kể cả với đợt thử có người tham gia.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Thử quy trình</td>
+<td data-label="Hồ sơ cần có">Trước tiên dùng dữ liệu giả lập để thử luồng nhập, xuất, làm sạch và chấm. Khi đã đáp ứng thủ tục, thử tính dễ hiểu của câu hỏi, thời lượng và tính khả thi tại hiện trường. Đặt trước dấu hiệu cần sửa hoặc dừng. <a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/evaluation/process-and-people/pipeline-of-eef-trials/" rel="noopener" target="_blank">EEF • mục Pilot</a>.</td>
+<td data-label="Khi nào cần quay lại?">Nếu học sinh hiểu hai phiên bản câu hỏi khác nhau, sửa công cụ, ghi phiên bản và thử lại. Đánh giá riêng khả năng gộp dữ liệu thí điểm.</td>
+</tr>
+<tr>
+<td data-label="Quyết định">Kế hoạch phân tích</td>
+<td data-label="Hồ sơ cần có">Định trước kết quả chính, nhóm so sánh, phương pháp xử lý dữ liệu thiếu, tiêu chí loại, kiểm tra giả định và phân tích bổ sung. Với định tính, mô tả cách thu thập và diễn giải sẽ được điều chỉnh. Ghi thời điểm quyết định. <a href="https://www.cos.io/initiatives/prereg" rel="noopener" target="_blank">COS • Preregistration</a>.</td>
+<td data-label="Khi nào cần quay lại?">Đã biết kết quả trước khi đặt giả thuyết. Báo cáo đúng trình tự, giữ nội dung khám phá và nêu cách kiểm tra độc lập.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="vong-doi-6">2.4. Thu thập, phân tích và kiểm tra lại</h4>
+<ol>
+<li><strong>Theo dõi người tham gia và quy trình.</strong> Ghi riêng số đủ điều kiện, đồng ý, phân nhóm, có dữ liệu từng thời điểm và được đưa vào phân tích. Kiểm tra tổng số ở từng nhánh. Với AI, ghi ngày, công cụ, phiên bản nếu biết, hướng dẫn được cấp và điều người tham gia thực sự làm. <a href="https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf?v=1797076314#page=42" rel="noopener" target="_blank">Ví dụ về phân nhóm và mất mẫu trong báo cáo NFER, tr. 41–44</a>.</li>
+<li><strong>Bảo toàn đầu vào.</strong> Giữ bản gốc trong phạm vi được phép, tạo bản làm việc. Kiểm mã trùng, miền giá trị, quan hệ giữa các bảng, dữ liệu thiếu và dấu hiệu nhận dạng. Phân biệt “không được hỏi”, “không trả lời” và giá trị 0. Ghi lại lệnh biến đổi hoặc lịch sử mã hóa. <a href="https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/documenting-and-describing-data/data-leveldocumentation/" rel="noopener" target="_blank">UK Data Service • tài liệu dữ liệu</a>.</li>
+<li><strong>Chạy phân tích theo câu hỏi.</strong> Với định lượng, đối chiếu mẫu phân tích, giả định, ước lượng, đơn vị và khoảng bất định. Với định tính, nối từng chủ đề với tư liệu và ghi cách xử lý trường hợp khác biệt. Với hỗn hợp, viết kết luận rút ra sau khi đặt hai loại bằng chứng cạnh nhau. <a href="https://apastyle.apa.org/jars/" rel="noopener" target="_blank">APA • JARS</a>.</li>
+<li><strong>Thử một cách giải thích cạnh tranh.</strong> Ví dụ, nếu người hỏi AI nhiều có điểm thấp, kiểm tra năng lực ban đầu rồi đánh giá giới hạn còn lại. Giữ kết quả theo kế hoạch và trình bày xem kết luận thay đổi thế nào khi thay một lựa chọn phân tích có căn cứ. Với dữ liệu định tính, tìm đoạn trái với cách diễn giải đang ưu tiên và giải thích ảnh hưởng của nó. <a href="https://www.cos.io/initiatives/top-guidelines" rel="noopener" target="_blank">COS • TOP</a> và <a href="https://apastyle.apa.org/jars/qual-table-1.pdf#page=3" rel="noopener" target="_blank">JARS–Qual, tr. 3</a>.</li>
+<li><strong>Đối chiếu từ kết luận ngược về dữ liệu.</strong> Chọn một câu quan trọng, tìm bảng hoặc trích đoạn đỡ cho câu đó, lần đến mã phân tích hoặc ghi chép diễn giải rồi về dữ liệu đầu vào. Nếu đường dẫn đứt, sửa chỗ thiếu hoặc thu hẹp kết luận trước khi viết tóm tắt. <a href="https://ukdataservice.ac.uk/help/deposit-data/sharing-syntax/" rel="noopener" target="_blank">UK Data Service • chia sẻ mã phân tích</a>.</li>
+</ol>
+<h4 id="vong-doi-7">2.5. Công bố, phản biện và nghiên cứu tiếp nối</h4>
+<ul>
+<li><strong>Bản thảo.</strong> Chọn nơi công bố theo độc giả, phạm vi và loại bài. Kiểm tra hướng dẫn tác giả về đóng góp, xung đột lợi ích, dữ liệu, AI và tệp bổ sung. Ghép mỗi câu hỏi với phương pháp, kết quả, giới hạn và nguồn kiểm tra. Giữ cả kết quả không thuận kỳ vọng. <a href="https://www.apa.org/pubs/journals/edu/submit" rel="noopener" target="_blank">Hướng dẫn của Journal of Educational Psychology</a> và <a href="https://www.cos.io/initiatives/top-guidelines" rel="noopener" target="_blank">COS • TOP</a>.</li>
+<li><strong>Phản biện.</strong> Lập bảng ý kiến, hành động, vị trí sửa, căn cứ và tác động tới kết luận. Đánh dấu phân tích mới do phản biện gợi ý. Với Registered Reports, phản biện bước đầu tập trung vào câu hỏi và phương pháp. Bước sau kiểm tra việc thực hiện, chất lượng dữ liệu, các thay đổi và cách diễn giải. <a href="https://www.cos.io/initiatives/registered-reports" rel="noopener" target="_blank">COS • Registered Reports</a>.</li>
+<li><strong>Bàn giao.</strong> Ghi rõ dữ liệu nào có thể tiếp cận, ở đâu, theo điều kiện gì và vì sao phần còn lại bị hạn chế. Cung cấp mô tả biến, mã, phiên bản phần mềm, trình tự chạy, kết quả kỳ vọng và giấy phép phù hợp. Khi dữ liệu gốc bị giới hạn, có thể dùng mẫu giả lập đã ghi nhãn để minh họa cách chạy. <a href="https://help.osf.io/article/219-sharing-research-outputs" rel="noopener" target="_blank">OSF • chia sẻ kết quả</a> và <a href="https://ukdataservice.ac.uk/help/deposit-data/sharing-syntax/" rel="noopener" target="_blank">UK Data Service • nộp mã</a>.</li>
+<li><strong>Kiểm tra độc lập.</strong> Nhờ người đủ quyền truy cập chạy lại một bảng từ cùng dữ liệu và mã. Nếu muốn xem kết luận còn giữ được ở nhóm khác, thiết kế nghiên cứu lặp lại với mẫu mới. Với định tính, ưu tiên khả năng lần lại quá trình diễn giải và giới hạn chuyển giao sang bối cảnh khác. <a href="https://www.cos.io/initiatives/top-guidelines" rel="noopener" target="_blank">COS • phân biệt computational reproducibility và replication</a> và <a href="https://apastyle.apa.org/jars/qual-table-1.pdf" rel="noopener" target="_blank">JARS–Qual</a>.</li>
+<li><strong>Phản hồi cho người sử dụng.</strong> Viết một bản ngắn nêu đối tượng, kết quả, điều còn chưa rõ và quyết định có thể cân nhắc. Chẳng hạn, thử một công cụ giúp giảm thời gian soạn bài vẫn cần đánh giá riêng việc học của học sinh. <a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects-recruiting/taking-part-in-an-eef-project" rel="noopener" target="_blank">EEF • chia sẻ kết quả cho trường tham gia</a>.</li>
+</ul>
+<h3 id="vong-doi-8">3. Đọc một dự án thật qua đề cương, báo cáo và phụ lục</h3>
+<p><strong>ChatGPT in Lesson Preparation, Teacher Choices Trial.</strong> EEF công bố <a href="https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/choices-in-edtech-using-generative-ai-chatgpt-for-ks3-science-lesson-preparation-2024-teacher-choices-trial" rel="noopener" target="_blank">hồ sơ dự án</a>. Nhóm đánh giá độc lập thuộc National Foundation for Educational Research (NFER). Có thể mở trực tiếp <a href="https://www.isrctn.com/editorial/retrieveFile/5377afb0-5f5a-4869-8744-32ef91a512e5/45797" rel="noopener" target="_blank">kế hoạch nghiên cứu lưu tại ISRCTN</a> và <a href="https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf?v=1797076314" rel="noopener" target="_blank">báo cáo đánh giá tháng 12/2024</a>. Số trang dưới đây theo trang in trong từng tài liệu.</p>
+<div class="tablewrap"><table><colgroup><col style="width:20%"/><col style="width:48%"/><col style="width:32%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Dấu vết cần tìm</th>
+<th scope="col">Kết quả đối chiếu</th>
+<th scope="col">Ý nghĩa phương pháp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Dấu vết cần tìm"><a href="https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf?v=1797076314#page=5" rel="noopener" target="_blank">Báo cáo, tr. 4–5</a></td>
+<td data-label="Kết quả đối chiếu">Giáo viên môn khoa học ở Anh dạy Year 7 hoặc 8. Trường được phân ngẫu nhiên vào nhóm dùng ChatGPT kèm hướng dẫn hoặc nhóm chuẩn bị bài không dùng AI tạo sinh. Biến chính là thời gian soạn bài và học liệu tự ghi trong tuần 6–10.</td>
+<td data-label="Ý nghĩa phương pháp">Đơn vị phân nhóm là trường. Đơn vị đo là giáo viên. Can thiệp gồm cả hướng dẫn.</td>
+</tr>
+<tr>
+<td data-label="Dấu vết cần tìm"><a href="https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf?v=1797076314#page=41" rel="noopener" target="_blank">Báo cáo, bảng 13, tr. 40</a></td>
+<td data-label="Kết quả đối chiếu">Bảng tiến độ ghi nhận khảo sát đầu kỳ và phân nhóm vào tháng 2–3/2024, đợt đầu vào tháng 4–5, công bố kế hoạch và đăng ký trong tháng 6–7, sau đó phân tích và viết báo cáo.</td>
+<td data-label="Ý nghĩa phương pháp">Có bản đăng ký chưa đủ để kết luận mọi quyết định đã được công khai trước khi thu dữ liệu. Phải đối chiếu các mốc.</td>
+</tr>
+<tr>
+<td data-label="Dấu vết cần tìm"><a href="https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf?v=1797076314#page=43" rel="noopener" target="_blank">Báo cáo, hình 2, tr. 42 và bảng 15, tr. 44</a></td>
+<td data-label="Kết quả đối chiếu">Ban đầu có 259 giáo viên ở 68 trường. Sau 5 người rút và 43 người thiếu nhật ký theo tiêu chí, còn 211 người trong phân tích chính. Kiểm tra chéo theo nhóm cho kết quả 101 + 110 = 211.</td>
+<td data-label="Ý nghĩa phương pháp">43 người thiếu nhật ký thuộc số 254 còn theo dõi. So với ban đầu, hao hụt là 48/259 ≈ 18,5%. Đổi mẫu số sẽ đổi câu trả lời.</td>
+</tr>
+<tr>
+<td data-label="Dấu vết cần tìm"><a href="https://www.isrctn.com/editorial/retrieveFile/5377afb0-5f5a-4869-8744-32ef91a512e5/45797#page=20" rel="noopener" target="_blank">Kế hoạch, tr. 20</a> và <a href="https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf?v=1797076314#page=24" rel="noopener" target="_blank">báo cáo, tr. 23</a></td>
+<td data-label="Kết quả đối chiếu">Kế hoạch ưu tiên mô hình có trọng số theo số tiết dạy. Mô hình không trọng số dùng để kiểm tra độ nhạy. Sau phân tích và phản biện, nhóm ưu tiên kết quả không trọng số vì cách đặt trọng số đã làm tăng ảnh hưởng của giáo viên dạy nhiều tiết.</td>
+<td data-label="Ý nghĩa phương pháp">Hai mô hình đều đã được dự liệu cho câu hỏi chính. Điểm thay đổi là mô hình được đặt làm kết quả nổi bật.</td>
+</tr>
+<tr>
+<td data-label="Dấu vết cần tìm"><a href="https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf?v=1797076314#page=6" rel="noopener" target="_blank">Báo cáo, bảng 2, tr. 5</a>, <a href="https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf?v=1797076314#page=93" rel="noopener" target="_blank">phụ lục A, tr. 92</a> và <a href="https://d2tic4wvo1iusb.cloudfront.net/production/documents/projects/chatgpt_in_lesson_planning_-_evaluation_report.pdf?v=1797076314#page=99" rel="noopener" target="_blank">phụ lục C, tr. 98</a></td>
+<td data-label="Kết quả đối chiếu">Tỉ số thời gian nhóm ChatGPT so với nhóm đối chứng là 0,69 với khoảng tin cậy 95% từ 0,53 đến 0,90. Mô hình có trọng số cho 0,81 với khoảng từ 0,66 đến 0,99. Phản biện nêu hạn chế do đổi ưu tiên sau khi bắt đầu phân tích.</td>
+<td data-label="Ý nghĩa phương pháp">Hai cách phân tích cùng cho thấy thời gian thấp hơn, ước lượng mức giảm lần lượt khoảng 31% và 19%. Công thức là (1 − tỉ số) × 100%. Đây là đối chiếu số công bố, chưa chạy lại mô hình với dữ liệu gốc.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kết luận có thể bảo vệ.</strong> Trong thử nghiệm này, nhóm giáo viên được phân dùng ChatGPT cùng hướng dẫn ghi nhận thời gian chuẩn bị bài thấp hơn nhóm so sánh sau giai đoạn làm quen. Mức chênh lệch ước lượng phụ thuộc cách phân tích. Từ số đo thời gian của giáo viên, ta chưa thể suy ra mức tiến bộ hoặc năng lực tự làm của học sinh. Câu hỏi sau cần dữ liệu đầu ra ở người học.</p>
+<h3 id="vong-doi-9">4. Vai trò của AI và dấu vết kiểm chứng</h3>
+<p><strong>Xác định nơi nộp trước khi dùng công cụ.</strong> Chẳng hạn, <a href="https://hnuejs.edu.vn/es/publication-policies" rel="noopener" target="_blank">HNUE Journal of Educational Science, mục Use of AI</a> cấm giao cho AI việc tạo nội dung bản thảo, tiến hành phân tích, thay diễn giải học thuật hoặc làm sai lệch dữ liệu. Tạp chí yêu cầu nêu công nghệ, mục đích và vai trò trong Lời cảm ơn, đồng thời mô tả chi tiết ở Phương pháp khi dùng AI trong nghiên cứu. Người viết phải kiểm tra kết quả và chịu trách nhiệm. Một thao tác bị cấm vẫn bị cấm dù đã khai báo.</p>
+<p>Các phương án sau dùng để thảo luận trong môi trường cho phép từng thao tác. Khi chính sách chưa rõ, thực hiện thủ công và xác nhận với nơi tiếp nhận trước khi dùng AI.</p>
+<div class="tablewrap"><table><colgroup><col style="width:20%"/><col style="width:33%"/><col style="width:47%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Tình huống</th>
+<th scope="col">Có thể giao AI hỗ trợ</th>
+<th scope="col">Người nghiên cứu kiểm tra thế nào?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tình huống">Hình thành câu hỏi</td>
+<td data-label="Có thể giao AI hỗ trợ">Gợi ý cách giải thích khác và từ khóa tìm kiếm.</td>
+<td data-label="Người nghiên cứu kiểm tra thế nào?">Mở bản gốc, so thuật ngữ qua các thời kỳ, tìm cả bằng chứng trái chiều và ghi lý do chọn câu hỏi.</td>
+</tr>
+<tr>
+<td data-label="Tình huống">Đọc đề cương và báo cáo</td>
+<td data-label="Có thể giao AI hỗ trợ">Từ phần văn bản công khai được phép sử dụng, đề nghị lập bảng dự kiến, thực hiện, lý do thay đổi và vị trí nguồn. Yêu cầu ghi “chưa tìm thấy” khi thiếu căn cứ.</td>
+<td data-label="Người nghiên cứu kiểm tra thế nào?">Kiểm chính xác trang, tên bảng, thời điểm, đơn vị và mẫu số. Dùng trường hợp 259, 254 và 211 ở trên để thử khả năng phân biệt của công cụ.</td>
+</tr>
+<tr>
+<td data-label="Tình huống">Phân tích</td>
+<td data-label="Có thể giao AI hỗ trợ">Gợi ý kiểm tra logic hoặc viết mã trên cấu trúc dữ liệu minh họa.</td>
+<td data-label="Người nghiên cứu kiểm tra thế nào?">Đối chiếu đặc tả với kế hoạch, chạy trên ca nhỏ tính được bằng tay, kiểm tình huống thiếu dữ liệu, so kết quả bằng cách độc lập và lưu phiên bản mã.</td>
+</tr>
+<tr>
+<td data-label="Tình huống">Viết và sửa bài</td>
+<td data-label="Có thể giao AI hỗ trợ">Tìm câu khái quát quá xa bằng chứng trong bản thảo được phép xử lý.</td>
+<td data-label="Người nghiên cứu kiểm tra thế nào?">Người viết kiểm tra lại phát biểu, trích dẫn và chính sách nơi nộp. Không đưa dữ liệu có thể nhận diện hoặc bản thảo phản biện mật vào dịch vụ AI công cộng.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nhật ký AI đề xuất</strong> gồm ngày, công cụ và phiên bản nếu biết, mục đích, loại dữ liệu được phép sử dụng, yêu cầu đã gửi, phần kết quả sử dụng, phép kiểm tra, sai sót và người quyết định. Chỉ lưu thông tin phù hợp với thỏa thuận dữ liệu. <a href="https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai" rel="noopener" target="_blank">APA Journals</a> yêu cầu tác giả chịu trách nhiệm về thông tin và trích dẫn, hướng dẫn khai báo theo hoạt động và không công nhận AI là tác giả. Kiểm tra chính sách của từng tạp chí tại thời điểm nộp.</p>
+<p><strong>Phép thử cuối cùng cho một hồ sơ nghiên cứu.</strong> Đưa cho người khác một câu kết luận, kèm quyền truy cập phù hợp. Họ có xác định được đối tượng, thiết kế, cách đo, số người trong phân tích, cách xử lý dữ liệu thiếu, nguồn của từng con số, thay đổi so với kế hoạch và giới hạn kết luận không? Với nghiên cứu định tính, thay phần đếm mẫu số và tính toán bằng cách lần từ diễn giải đến tư liệu và bối cảnh phù hợp. Mỗi chỗ chưa lần lại được là một việc cụ thể cần hoàn thiện.</p><div class="footlinks"><a href="#top">↑ Mục lục</a><a href="#ai">Kiểm chứng khi dùng AI →</a></div></section><section id="ai" data-name="Kiểm chứng khi dùng AI" data-summary="Kiểm tra chính sách, tính lại một kết quả và ghi nhật ký quyết định."><div class="eyebrow chapter-mark">Phần 04 · Kiểm chứng khi dùng AI</div><h2>Kiểm chứng khi dùng AI trong nghiên cứu</h2>
+<p>Tài liệu thiết kế bài học cho người mới · Đối chiếu nguồn ngày 13/12/2026</p>
+<p><strong>Mục tiêu.</strong> Khi gặp một nhận định do AI gợi ý, người học tìm được bài gốc, chỉ ra bằng chứng, tự kiểm tra phép tính và giải thích được vì sao họ giữ, sửa hoặc bỏ nhận định ấy. Kỹ năng này cũng áp dụng khi đọc một bản tin, lời kể của đồng nghiệp hay một bài tổng quan.</p>
+<h3 id="ai-1">1. Xác định quy định áp dụng trước khi giao việc</h3>
+<p>Lập một dòng cho từng nơi có liên quan đến đề tài. Ghi tên tài liệu, ngày đọc, đối tượng, việc được làm, việc bị hạn chế, nơi cần khai báo. Với bài tập, kiểm tra hướng dẫn học phần. Với dự án, kiểm tra thêm thỏa thuận dữ liệu, phê duyệt đạo đức, quy định đơn vị và nhà tài trợ. Với bản thảo, mở hướng dẫn tác giả của đúng tạp chí. Khi yêu cầu khác nhau, chỉ thực hiện phần đáp ứng được tất cả yêu cầu đang áp dụng. Nếu còn vướng một tác vụ, tự làm phần đó trong khi làm rõ điều kiện.</p>
+<div class="tablewrap"><table><colgroup><col style="width:27%"/><col style="width:73%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Nguồn và phạm vi</th>
+<th scope="col">Quyết định cụ thể</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Nguồn và phạm vi"><a href="https://hnuejs.edu.vn/es/publication-policies" rel="noopener" target="_blank">HNUE Journal of Educational Science</a> và <a href="https://hnuejs.edu.vn/ss/publication-policies" rel="noopener" target="_blank">HNUE Journal of Social Sciences</a>, mục <em>Use of AI</em></td>
+<td data-label="Quyết định cụ thể">Cả hai cho phép hỗ trợ có giới hạn. Tác giả tự viết bản thảo, thực hiện phân tích và diễn giải. Hai tạp chí cấm giao các việc đó cho AI, cấm làm giả hoặc thao túng dữ liệu, kết quả và cấm ghi AI là tác giả. Phần Lời cảm ơn nêu loại công nghệ, mục đích và vai trò. Nếu đã dùng AI trong quá trình nghiên cứu, mô tả chi tiết ở Phương pháp, kèm cách đánh giá đầu ra. Phạm vi ở đây là bài gửi hai tạp chí. Quy định từng học phần cần được tra riêng.</td>
+</tr>
+<tr>
+<td data-label="Nguồn và phạm vi"><a href="https://www.ox.ac.uk/research/support/governance-and-committees/research-policies/policy-for-using-generative-ai-in" rel="noopener" target="_blank">Đại học Oxford, chính sách nghiên cứu, bản 1.1</a> và <a href="https://www.ox.ac.uk/research/support/governance-and-committees/research-policies/policy-for-using-generative-ai-in/faqs" rel="noopener" target="_blank">hướng dẫn lưu hồ sơ</a></td>
+<td data-label="Quyết định cụ thể">Chính sách áp dụng cho cộng đồng nghiên cứu thuộc phạm vi của Oxford. Phân biệt hỗ trợ hình thức với việc tác động đến nội dung nghiên cứu, như tìm khoảng trống hoặc tạo mã. Kiểm tra quyền đưa tài liệu vào công cụ, điều kiện bảo mật và khả năng lặp lại. Ghi lại những lần sử dụng có ảnh hưởng thực chất.</td>
+</tr>
+<tr>
+<td data-label="Nguồn và phạm vi"><a href="https://group.springernature.com/gp/group/guidance-for-researchers-on-use-of-ai-in-publishing/27826146" rel="noopener" target="_blank">Springer Nature, hướng dẫn cho tác giả, biên tập viên và phản biện</a></td>
+<td data-label="Quyết định cụ thể">Phân biệt chỉnh cách trình bày, hỗ trợ có ảnh hưởng đến đánh giá và việc giao phán quyết học thuật cho máy. Chẳng hạn, giải thích một kết quả thống kê là việc cần giám sát, kiểm chứng và minh bạch theo khung này. Phải đọc thêm chính sách của tạp chí đích.</td>
+</tr>
+<tr>
+<td data-label="Nguồn và phạm vi"><a href="https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html" rel="noopener" target="_blank">ICMJE, khuyến nghị về tác giả</a>, <a href="https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html" rel="noopener" target="_blank">AI khi viết bài</a> và <a href="https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-reviewers.html" rel="noopener" target="_blank">AI khi phản biện</a></td>
+<td data-label="Quyết định cụ thể">Khuyến nghị trong xuất bản y học. Khi nơi nộp áp dụng, giải trình trong thư gửi tòa soạn và phần thích hợp của bài. Hỗ trợ viết được nêu ở Lời cảm ơn. Dùng AI trong thu thập, phân tích hoặc tạo hình cần mô tả ở Phương pháp nếu được phép. Người phản biện phải giữ bí mật và tuân thủ quy định của tạp chí hoặc xin phép trước.</td>
+</tr>
+<tr>
+<td data-label="Nguồn và phạm vi"><a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" rel="noopener" target="_blank">UNESCO, hướng dẫn về AI tạo sinh trong giáo dục và nghiên cứu</a></td>
+<td data-label="Quyết định cụ thể">Khuyến nghị về bảo vệ dữ liệu, quyền chủ động của người học và sự phù hợp theo độ tuổi. Có thể dùng để thiết kế bài học, nhất là khi có người chưa thành niên. Từng cơ sở quyết định điều kiện triển khai cụ thể.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tình huống kiểm tra.</strong> Một nhóm định gửi bài đến HNUE Journal of Educational Science. Nhóm định đưa bản ghi phỏng vấn vào chatbot, nhờ phân tích chủ đề rồi khai báo ở Lời cảm ơn. Nhóm cần dừng ở hai chỗ. Thứ nhất, chưa xác định quyền xử lý và chia sẻ bản ghi. Thứ hai, tạp chí cấm giao việc phân tích cho AI. Nhóm tự mã hóa dữ liệu trong môi trường được phép và giữ nhật ký quyết định. Việc khai báo không làm một tác vụ bị cấm trở thành hợp lệ. Xem <a href="https://hnuejs.edu.vn/es/publication-policies" rel="noopener" target="_blank">mục Use of AI</a> và <a href="https://www.ox.ac.uk/research/support/governance-and-committees/research-policies/policy-for-using-generative-ai-in/faqs" rel="noopener" target="_blank">hướng dẫn Oxford về dữ liệu nghiên cứu</a>.</p>
+<h3 id="ai-2">2. Quy trình đề xuất để kiểm một nhận định</h3>
+<p>Các bước dưới đây là cách tổ chức thực hành cho lớp. Người học có thể hoàn thành toàn bộ bằng trình duyệt, bảng tính và ghi chú của mình.</p>
+<div class="tablewrap"><table><colgroup><col style="width:17%"/><col style="width:41%"/><col style="width:42%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Bước</th>
+<th scope="col">Việc làm và dấu vết cần lưu</th>
+<th scope="col">Khi gặp lỗi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bước">1. Giới hạn đầu vào</td>
+<td data-label="Việc làm và dấu vết cần lưu">Viết rõ nhiệm vụ. Phân biệt dữ liệu công khai, bài báo có điều kiện sử dụng, dữ liệu nhận diện và nội dung phản biện kín. Ghi căn cứ cho phép dùng công cụ với từng loại.</td>
+<td data-label="Khi gặp lỗi">Nếu chưa rõ quyền chia sẻ, dùng mô tả trừu tượng hoặc dữ liệu giả định có nhãn. Tránh tải bản ghi, bài của người học hay PDF lên dịch vụ bên ngoài khi chưa rõ quyền. <a href="https://www.ox.ac.uk/research/support/governance-and-committees/research-policies/policy-for-using-generative-ai-in" rel="noopener" target="_blank">Chính sách Oxford, mục 2–3</a>.</td>
+</tr>
+<tr>
+<td data-label="Bước">2. Tách nhận định</td>
+<td data-label="Việc làm và dấu vết cần lưu">Chia câu thành các phần có thể kiểm tra độc lập. Ai được nghiên cứu? Nhóm nào được so với ai? Đo gì, đo lúc nào, đơn vị nào? Có từ tuyệt đối như “luôn”, “mọi” hay khẳng định nhân quả không?</td>
+<td data-label="Khi gặp lỗi">Chỗ chưa biết để trống. Chuyển từng chỗ trống thành câu hỏi để tra cứu.</td>
+</tr>
+<tr>
+<td data-label="Bước">3. Tìm đúng công trình</td>
+<td data-label="Việc làm và dấu vết cần lưu">Thử nhan đề trong ngoặc kép và họ tác giả đầu. Dán trích dẫn vào <a href="https://apps.crossref.org/SimpleTextQuery" rel="noopener" target="_blank">Crossref Simple Text Query</a>. Mở DOI rồi đối chiếu nhan đề, tác giả, nơi công bố, năm và phiên bản.</td>
+<td data-label="Khi gặp lỗi">Khi có nhiều DOI, so từng kết quả theo <a href="https://www.crossref.org/documentation/retrieve-metadata/simple-text-query/" rel="noopener" target="_blank">hướng dẫn đối sánh Crossref</a>. Khi thiếu DOI, tra kho trường hoặc trang tạp chí. Nếu chưa xác nhận được bài, chuyển trích dẫn sang danh sách chờ.</td>
+</tr>
+<tr>
+<td data-label="Bước">4. Kiểm tra lịch sử xuất bản</td>
+<td data-label="Việc làm và dấu vết cần lưu">Mở trang tạp chí và nút <a href="https://www.crossref.org/services/crossmark/" rel="noopener" target="_blank">Crossmark</a> nếu có. Tìm thêm nhan đề hoặc DOI kèm “correction”, “erratum”, “expression of concern”, “retraction”. Đọc chính thông báo và ghi rõ phần nào thay đổi.</td>
+<td data-label="Khi gặp lỗi">Crossmark phụ thuộc vào dữ liệu do các bên cung cấp. Nếu thiếu nút hoặc thiếu thông tin, tra trực tiếp nhà xuất bản. Với bài bị rút, loại khỏi căn cứ cho kết luận và rà lại các câu phụ thuộc.</td>
+</tr>
+<tr>
+<td data-label="Bước">5. Đối chiếu toàn văn</td>
+<td data-label="Việc làm và dấu vết cần lưu">Đọc phương pháp, kết quả, chú thích bảng và hạn chế. Lưu phiên bản, số trang, bảng, hàng, cột, đơn vị, nhóm so sánh, cách chọn mẫu và mức bất định.</td>
+<td data-label="Khi gặp lỗi">Nếu chỉ có tóm tắt, đánh dấu “mới đọc tóm tắt”. Khi văn bản trích tự động làm mất dấu âm, chỉ số hoặc cột, mở hình trang gốc để đối chiếu.</td>
+</tr>
+<tr>
+<td data-label="Bước">6. Kiểm tra độc lập</td>
+<td data-label="Việc làm và dấu vết cần lưu">Tính lại đại lượng bằng bảng tính hoặc mã tự kiểm soát. Với bài định tính, lần theo phát biểu của người tham gia qua cách mã hóa tới chủ đề, đọc cả trường hợp khác biệt. Phân biệt phát hiện với suy luận của bản thân.</td>
+<td data-label="Khi gặp lỗi">Nếu số chưa khớp, kiểm tra mẫu số, đơn vị, làm tròn, quần thể phân tích và phiên bản. Nếu còn bất đồng, ghi “chưa xác minh” và dừng dùng con số đó.</td>
+</tr>
+<tr>
+<td data-label="Bước">7. Chốt và công khai phù hợp</td>
+<td data-label="Việc làm và dấu vết cần lưu">Ghi quyết định giữ, sửa hoặc bỏ kèm căn cứ. Mở lại nguồn từ bản thảo, đối chiếu câu cuối cùng và khai báo ở vị trí nơi nộp yêu cầu.</td>
+<td data-label="Khi gặp lỗi">Nếu một phát biểu gồm nhiều vế mà chỉ một vế có nguồn, tách câu. Giữ riêng nhật ký đầy đủ có phân quyền và bản chia sẻ đã rà thông tin nhạy cảm. <a href="https://www.ox.ac.uk/research/support/governance-and-committees/research-policies/policy-for-using-generative-ai-in/faqs" rel="noopener" target="_blank">Hướng dẫn ghi nhận của Oxford</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hai câu lệnh dùng để học khi được phép</strong></p>
+<blockquote>
+<p>Tôi đang tìm tài liệu về việc học sinh tự làm bài sau khi luyện tập với gia sư AI. Hãy gợi ý các cách gọi tiếng Anh cho nhóm người học, hình thức hỗ trợ và cách đo kết quả. Tách từ đồng nghĩa khỏi khái niệm gần nghĩa. Tôi sẽ tự chạy và ghi lại từng truy vấn. Không tạo danh mục bài báo.</p>
+<p>Tôi muốn tự kiểm tra phát biểu “AI giúp học sinh học tốt hơn”. Chỉ hỏi từng câu về đối tượng, nhóm so sánh, thời điểm đo và cách hiểu con số. Dừng sau mỗi câu để tôi tự chỉ ra bằng chứng. Không viết hộ kết luận.</p>
+</blockquote>
+<p>Hai lệnh này không cần gửi toàn văn, dữ liệu thô hay tên người tham gia. Người học có thể tự đặt chính những câu hỏi đó trên giấy.</p>
+<h3 id="ai-3">3. Bài mẫu có lời giải từ một con số dễ bị diễn giải sai</h3>
+<p><strong>Câu sai giả định do AI đưa ra</strong></p>
+<blockquote>
+<p>“Bastani và cộng sự chứng minh dùng AI giúp mọi học sinh tăng 48% điểm thi, nhưng sau đó tác giả đã đính chính con số này.”</p>
+</blockquote>
+<p>Để sửa câu, mở <a href="https://doi.org/10.1073/pnas.2422633122" rel="noopener" target="_blank">bài PNAS năm 2025</a> và <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/" rel="noopener" target="_blank">toàn văn trên PubMed Central</a>. Trong bản tạp chí, Bảng 1 ở trang 4/8. Trong <a href="https://hamsabastani.github.io/education_llm.pdf#page=10" rel="noopener" target="_blank">PDF của tác giả, Bảng 1 ở trang 10</a>. Hai phiên bản cùng cho các hệ số dưới đây. Ghi số bảng cùng phiên bản để người đọc tìm lại đúng chỗ.</p>
+<p><strong>Đọc thiết kế trước khi đọc số.</strong> Đây là thử nghiệm tại một trường trung học ở Thổ Nhĩ Kỳ. Các lớp thuộc ba nhóm. Nhóm đối chứng dùng tài liệu học thông thường. Hai nhóm kia được dùng công cụ GPT Base hoặc GPT Tutor khi luyện toán. Sau đó, học sinh tự làm bài kiểm tra không dùng tài liệu hay AI. Điểm kiểm tra phản ánh kết quả ngắn hạn. Xem <a href="https://hamsabastani.github.io/education_llm.pdf#page=4" rel="noopener" target="_blank">thiết kế, tr. 4–8 bản tác giả</a>.</p>
+<div class="tablewrap"><table><colgroup><col style="width:54%"/><col style="width:21%"/><col style="width:25%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Hàng trong Bảng 1</th>
+<th scope="col" style="text-align: right;">Luyện tập</th>
+<th scope="col" style="text-align: right;">Kiểm tra tự lực</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Hàng trong Bảng 1">Trung bình nhóm đối chứng trên thang 0–1</td>
+<td data-label="Luyện tập" style="text-align: right;">0,284</td>
+<td data-label="Kiểm tra tự lực" style="text-align: right;">0,321</td>
+</tr>
+<tr>
+<td data-label="Hàng trong Bảng 1">Hệ số ước lượng của GPT Base so với đối chứng</td>
+<td data-label="Luyện tập" style="text-align: right;">+0,137</td>
+<td data-label="Kiểm tra tự lực" style="text-align: right;">−0,054</td>
+</tr>
+<tr>
+<td data-label="Hàng trong Bảng 1">Hệ số ước lượng của GPT Tutor so với đối chứng</td>
+<td data-label="Luyện tập" style="text-align: right;">+0,361</td>
+<td data-label="Kiểm tra tự lực" style="text-align: right;">−0,004</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tự tính bằng hai cột.</strong> Trong bảng tính, đặt trung bình đối chứng vào B2 và C2, hệ số GPT Base vào B3 và C3. Nhập <code>=B3/B2</code> và <code>=C3/C2</code>, định dạng kết quả theo phần trăm. Hệ số hồi quy được chia cho trung bình đối chứng tương ứng, theo cách diễn giải của nhóm tác giả. Không dùng điểm của lần luyện làm mẫu số cho lần thi.</p>
+<ul>
+<li>Khi luyện tập, 0,137 ÷ 0,284 ≈ 48,24%. Nhóm GPT Base có điểm luyện tập cao hơn đối chứng khoảng 48%.</li>
+<li>Khi thi tự lực, −0,054 ÷ 0,321 ≈ −16,82%. Ước lượng thấp hơn khoảng 17% so với đối chứng, tương ứng mức chênh −5,4 điểm phần trăm khi đổi thang 0–1 sang 0–100.</li>
+<li>Ở cột thi tự lực, hệ số −0,004 của GPT Tutor chưa cho thấy khác biệt có ý nghĩa thống kê với nhóm đối chứng. Kết luận hai phương pháp tương đương cần bằng chứng riêng. Xem <a href="https://hamsabastani.github.io/education_llm.pdf#page=10" rel="noopener" target="_blank">phần kết quả, tr. 10–11 của bản tác giả</a>.</li>
+</ul>
+<p><strong>Đọc thông báo riêng.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12403119/" rel="noopener" target="_blank">Đính chính do PNAS công bố ngày 20/8/2025</a> có <a href="https://doi.org/10.1073/pnas.2518204122" rel="noopener" target="_blank">DOI riêng</a>. Thông báo sửa thông tin đơn vị công tác của Osbert Bastani. Số liệu ở Bảng 1 giữ nguyên.</p>
+<p><strong>Câu viết lại</strong></p>
+<blockquote>
+<p>Trong thử nghiệm toán tại một trường trung học ở Thổ Nhĩ Kỳ, nhóm được dùng GPT Base có điểm luyện tập cao hơn nhóm đối chứng khoảng 48%. Khi tự làm bài kiểm tra ngay sau đó, nhóm này có điểm thấp hơn đối chứng khoảng 17% (Bastani và cộng sự, 2025, Bảng 1).</p>
+</blockquote>
+<p>Người học cần chỉ ra được vì sao đây là hai so sánh giữa các nhóm ở hai thời điểm. Không thể lấy 48 trừ đi −17 rồi gọi kết quả là mức suy giảm của từng học sinh. Việc tính lại ở trên chỉ kiểm tra cách đọc bảng. Muốn tái lập mô hình hồi quy phải có dữ liệu, mã và quy tắc chọn mẫu.</p>
+<h3 id="ai-4">4. Chuyển sang nghiên cứu định tính ở Việt Nam</h3>
+<p><a href="https://hnuejs.edu.vn/es/article/view/833" rel="noopener" target="_blank">Nguyễn Bích Diệu (2025)</a> tìm hiểu trải nghiệm dùng AI trong nghiên cứu của học viên cao học. <a href="https://hnuejs.edu.vn/es/article/download/833/616/7963#page=4" rel="noopener" target="_blank">Mục 2.2, tr. 37–38 của bài</a> mô tả việc chọn mẫu có chủ đích, hai nhóm thảo luận gồm sáu người mỗi nhóm và phân tích chủ đề.</p>
+<div class="tablewrap"><table><colgroup><col style="width:34%"/><col style="width:66%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Câu hỏi đối chiếu</th>
+<th scope="col">Cách ghi kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Câu hỏi đối chiếu">Người tham gia mô tả lợi ích gì?</td>
+<td data-label="Cách ghi kết quả">Đọc mục 2.3.1, ghi nhận trải nghiệm hỗ trợ đặt mục tiêu và sắp xếp công việc.</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi đối chiếu">Có trường hợp khác biệt nào?</td>
+<td data-label="Cách ghi kết quả">Đọc lại ý kiến người học về việc dùng bản nháp thiếu kiểm tra. Đặt cạnh ý kiến tích cực để bảo toàn sự khác biệt giữa các trải nghiệm.</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi đối chiếu">Có thể kết luận AI làm điểm thi tăng bao nhiêu?</td>
+<td data-label="Cách ghi kết quả">Thiết kế này thu thập lời kể. Chưa có phép đo điểm thi và nhóm đối chứng để ước lượng mức tăng.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hai nghiên cứu giúp đặt một câu hỏi mới cho lớp học. Khi người học cảm thấy làm việc hiệu quả hơn, họ có tự kiểm chứng một nguồn mới được không? Có thể quan sát một nhiệm vụ tự lực và phỏng vấn cách người học lựa chọn nguồn. Đây là đề xuất nghiên cứu tiếp theo, cần xây dựng thiết kế và xem xét đạo đức trước khi thu dữ liệu.</p>
+<h3 id="ai-5">5. Mẫu nhật ký cho mỗi lần sử dụng</h3>
+<div class="tablewrap"><table><colgroup><col style="width:27%"/><col style="width:73%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Trường</th>
+<th scope="col">Nội dung người học ghi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Trường">Mã, ngày, người thực hiện</td>
+<td data-label="Nội dung người học ghi">[Mã lần dùng] · [Ngày giờ] · [Người thực hiện và người kiểm]</td>
+</tr>
+<tr>
+<td data-label="Trường">Căn cứ và giới hạn</td>
+<td data-label="Nội dung người học ghi">[Đường dẫn chính sách] · [Việc được phép] · [Loại dữ liệu, quyền sử dụng và nơi lưu]</td>
+</tr>
+<tr>
+<td data-label="Trường">Công cụ</td>
+<td data-label="Nội dung người học ghi">[Tên, nhà cung cấp, phiên bản hiển thị, chế độ, cài đặt liên quan]. Ghi “không hiển thị” nếu thiếu.</td>
+</tr>
+<tr>
+<td data-label="Trường">Đầu vào</td>
+<td data-label="Nội dung người học ghi">[Mục đích] · [Lệnh nguyên văn hoặc mã tệp] · [Nguồn và phiên bản được phép dùng]</td>
+</tr>
+<tr>
+<td data-label="Trường">Đầu ra</td>
+<td data-label="Nội dung người học ghi">[Bản gốc lưu có phân quyền] · [Nhận định cụ thể cần kiểm]</td>
+</tr>
+<tr>
+<td data-label="Trường">Đối chiếu</td>
+<td data-label="Nội dung người học ghi">[DOI và bản đọc] · [Trang, bảng hoặc đoạn] · [Thông báo cập nhật] · [Cách kiểm độc lập]</td>
+</tr>
+<tr>
+<td data-label="Trường">Quyết định</td>
+<td data-label="Nội dung người học ghi">[Giữ, sửa, bỏ hoặc chờ xác minh] · [Lý do] · [Câu cuối cùng] · [Vị trí trong bài]</td>
+</tr>
+<tr>
+<td data-label="Trường">Khai báo</td>
+<td data-label="Nội dung người học ghi">[Mục khai báo theo nơi nộp] · [Nội dung được phép chia sẻ] · [Ngày rà lại trước khi nộp]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mẫu minh họa cho ô quyết định.</strong> Sửa nhận định về điểm thi vì đã gán nhầm con số của cột luyện tập. Giữ phạm vi một trường và một biến thể công cụ. Xóa vế nói số liệu đã được đính chính. Đối chiếu Bảng 1 và thông báo sửa đơn vị công tác.</p>
+<p><strong>Mẫu khai báo để điều chỉnh theo việc thật đã làm</strong></p>
+<blockquote>
+<p>Nhóm sử dụng [tên công cụ, phiên bản, ngày] để [nhiệm vụ cụ thể] trên [loại đầu vào]. [Người phụ trách] kiểm tra [phần đầu ra] bằng [nguồn hoặc cách kiểm]. Nhóm đã [giữ, sửa hoặc loại phần nào] vì [căn cứ]. Tác giả chịu trách nhiệm về [phần việc và quyết định].</p>
+</blockquote>
+<p>Chỉ điền những việc đã thực hiện. Khi chia sẻ bài tập công khai, rà cả bản chụp, tên tệp, liên kết riêng tư và thông tin người tải có thể xuất hiện trong chân trang PDF.</p>
+<h3 id="ai-6">6. Kiểm tra khả năng tự làm</h3>
+<p>Cho người học một bài mới, tắt trợ lý AI và yêu cầu thực hiện lại các thao tác. Người đánh giá thử mở đúng nguồn chỉ bằng nhật ký.</p>
+<div class="tablewrap"><table><colgroup><col style="width:27%"/><col style="width:44%"/><col style="width:29%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">Điều cần chứng minh</th>
+<th scope="col">Dấu hiệu đạt</th>
+<th scope="col">Nếu chưa đạt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Điều cần chứng minh">Nhận diện đúng công trình</td>
+<td data-label="Dấu hiệu đạt">Mở lại đúng phiên bản và xác định tình trạng cập nhật.</td>
+<td data-label="Nếu chưa đạt">Quay về bước 3–4.</td>
+</tr>
+<tr>
+<td data-label="Điều cần chứng minh">Hiểu bằng chứng</td>
+<td data-label="Dấu hiệu đạt">Chỉ đúng nhóm, cách đo, thời điểm, mẫu số hoặc đoạn dữ liệu định tính.</td>
+<td data-label="Nếu chưa đạt">Quay về bước 5–6.</td>
+</tr>
+<tr>
+<td data-label="Điều cần chứng minh">Tự giới hạn kết luận</td>
+<td data-label="Dấu hiệu đạt">Nêu một điều nghiên cứu chưa trả lời và một thay đổi cần làm để kiểm tra điều đó.</td>
+<td data-label="Nếu chưa đạt">Viết lại nhận định kèm điều kiện.</td>
+</tr>
+<tr>
+<td data-label="Điều cần chứng minh">Chịu trách nhiệm với AI</td>
+<td data-label="Dấu hiệu đạt">Chỉ ra chính sách đang áp dụng, việc đã giao, việc tự kiểm và phần đã bỏ.</td>
+<td data-label="Nếu chưa đạt">Bổ sung căn cứ, tự làm lại phần vượt giới hạn, điều chỉnh khai báo.</td>
+</tr>
+</tbody>
+</table></div><div class="footlinks"><a href="#top">↑ Mục lục</a><a href="../lab/index.html#hoso">Viết hồ sơ của tôi →</a></div></section></article></main>
+<script>
+const menu=document.querySelector('#mobile-toc')
+menu.querySelectorAll('a').forEach(a=>a.onclick=ev=>{ev.preventDefault();menu.open=false;location.hash=a.hash;document.querySelector(a.hash).scrollIntoView()})
+const entries=Array.from(document.querySelectorAll('.toc nav a')).map(a=>[a,document.querySelector(a.hash)])
+function mark(){
+ const pos=entries.filter(e=>e[1].getBoundingClientRect().top<120).pop()||entries[0]
+ if(pos[0].hasAttribute('aria-current'))return
+ entries.forEach(e=>e[0].removeAttribute('aria-current'))
+ pos[0].setAttribute('aria-current','location')
+ const box=document.querySelector('.toc'),r=pos[0].getBoundingClientRect(),rect=box.getBoundingClientRect()
+ if(r.bottom>rect.bottom||r.top<rect.top)box.scrollTop=pos[0].offsetTop-100
+}
+mark()
+addEventListener('scroll',mark,{passive:true})
+</script></body></html>

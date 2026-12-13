@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lịch sử nghiên cứu · AI cho nghiên cứu khoa học</title>
+<meta name="description" content="Lần theo 14 công trình về tự điều chỉnh, phản hồi và gia sư AI qua 3, 4 hoặc 5 tuyến nghiên cứu.">
+<link rel="stylesheet" href="map.css">
+<script defer src="data.js"></script>
+<script defer src="map.js"></script>
+</head>
+<body>
+<header><nav><a href="../index.html">← Bài giảng</a><a href="../lab/index.html">Thực hành →</a></nav></header>
+<main>
+<div class="eyebrow">Lịch sử nghiên cứu &nbsp; / &nbsp; 1976 – 2025</div>
+<h1>Từ giàn giáo học tập đến gia sư AI</h1>
+<p class="lead">Khi người học nhận được gợi ý, làm sao biết họ có thể tự làm bài? Theo dõi cách 14 công trình tiếp cận câu hỏi này. Bắt đầu từ Andrade (2019), lần về Nicol rồi tìm đến Yan.</p>
+<noscript>Hãy bật JavaScript để khám phá từng mốc, hoặc tải bảng dữ liệu ở cuối trang.</noscript>
+<section class="board" aria-label="Các tuyến nghiên cứu theo năm">
+<div class="tools">
+<div class="seg" role="group" aria-label="Số tuyến nghiên cứu">
+<button data-n="3">3 tuyến</button><button data-n="4">4 tuyến</button><button data-n="5">5 tuyến</button>
+</div>
+<label><input type="checkbox" id="show" checked> Hiện trích dẫn</label>
+</div>
+<div id="merge"></div>
+<div class="plot" id="plot"></div>
+<div class="legend"><span><b>A → B</b> &nbsp; Bài A trích bài B</span><span>Mỗi chấm là một bài. Các mốc xếp theo thứ tự, khoảng cách năm không đều.</span></div>
+</section>
+<div class="navigator">
+<button id="prev" aria-label="Bài trước">←</button>
+<select id="pick" aria-label="Chọn bài theo năm và tác giả"></select>
+<button id="next" aria-label="Bài sau">→</button>
+<a id="read" href="#detail">Đọc mốc này ↓</a>
+</div>
+<section id="detail" aria-live="polite" tabindex="-1"></section>
+<section class="export">
+<h2>Dữ liệu và cách kiểm tra</h2>
+<div class="cols">
+<div>
+<h3>Thư viện 14 công trình</h3>
+<p>Bộ bài chọn có chủ đích để luyện truy vết. Biểu đồ dùng năm bản in, hoặc năm xuất bản trong trường <code>issued</code> của Crossref khi thiếu năm in. Mỗi bài được đặt ở một tuyến chính theo cách đọc của người soạn.</p>
+<div class="actions"><a download href="papers.csv">14 bài · CSV</a><a download href="papers.ris">Nhập Zotero · RIS</a></div>
+<p>Mở Zotero, chọn <i>File → Import</i> và chọn tệp RIS. Kiểm tra tập 4, bài 87 của Andrade và năm 2023 của Yan. Bản ghi RIS chứa thông tin thư mục. Tải toàn văn riêng từ nguồn bạn có quyền truy cập.</p>
+</div>
+<div>
+<h3>Sáu liên kết có hướng</h3>
+<p>Trong <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/">dữ liệu Crossref</a>, đối chiếu DOI của từng tài liệu được dẫn với 14 DOI, bỏ cặp trùng và liên kết từ một DOI tới chính nó. Có thể thiếu trích dẫn nếu bản ghi thiếu DOI hoặc danh mục tài liệu.</p>
+<div class="actions"><a download href="citations.csv">6 liên kết · CSV</a><a download href="../files/ranks.csv">SJR 2022 · CSV</a></div>
+<p>Bảng SJR 2022 đối chiếu theo tên tạp chí. Hạng tốt nhất tùy lĩnh vực, không dùng để chấm từng bài. Ô trống có thể do chưa đối sánh được tên.</p>
+</div>
+</div>
+<details><summary>Đối chiếu với VOSviewer</summary>
+<p>Chỉ 9 bài có liên kết với bài khác trong tập này. Trong bản VOSviewer, các nút đó xếp thành vòng tròn, mỗi cặp nối bằng một cạnh vô hướng. Muốn biết bài nào trích bài nào, quay lại mũi tên trên đồ thị hoặc tệp sáu liên kết. Các tuyến chủ đề ở trên do người soạn phân loại.</p>
+<div class="actions"><a download href="../files/map.txt">Map · TXT</a><a download href="../files/network.txt">Network · TXT</a><a href="../files/vos.png">Xem ảnh VOSviewer ↗</a></div>
+</details>
+</section>
+</main>
+</body></html>

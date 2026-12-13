@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thực hành kiểm chứng · AI cho nghiên cứu</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><nav class="wrap"><a href="../index.html">← Bài giảng</a><a href="../interactive/index.html">Dòng thời gian ↗</a></nav></header>
+<main class="wrap">
+<h1>Thực hành kiểm chứng</h1>
+<p>Tìm lại bài gốc, đối chiếu trích dẫn và tự tính kết quả trước khi nhờ AI kiểm tra.</p>
+<nav id="tabs"><a href="#a" data-tab="a">A · Tra cứu</a><a href="#b" data-tab="b">B · Phân tích</a><a href="#hoso" data-tab="hoso">Hồ sơ của tôi</a></nav>
+<aside id="storage">Bài làm và hồ sơ chỉ lưu trên trình duyệt này. Hãy xuất bản sao trước khi đổi máy, xóa dữ liệu hoặc đóng cửa sổ riêng tư.</aside>
+<section id="practice">
+<div class="grid">
+<aside class="side">
+<div class="spread"><strong>Tiến độ</strong><span id="score"></span></div>
+<progress id="meter" aria-label="Số câu đúng"></progress>
+<div id="list"></div>
+<div class="key"><span>✓ Đúng</span><span>↺ Cần sửa</span></div>
+<details><summary>Làm lại cả phần</summary><p>Xóa câu trả lời trong phần này. Hồ sơ được giữ nguyên.</p><button id="reset">Xác nhận làm lại</button></details>
+</aside>
+<article id="exercise"></article>
+</div>
+<p class="small">Bài tập bổ sung cho khóa học. Điểm hiển thị theo lần chấm gần nhất của từng câu. Dùng dấu phẩy hoặc dấu chấm cho số thập phân.</p>
+</section>
+<section id="portfolio" hidden>
+<h2>Hồ sơ nghiên cứu cá nhân</h2>
+<p>Ghi lại cách làm để một người khác có thể kiểm tra từ đầu. Dùng mã ẩn danh. Tránh nhập tên, thông tin riêng tư và dữ liệu hạn chế chia sẻ.</p>
+<div class="spread"><strong id="filled"></strong><div class="actions"><button id="export">Xuất hồ sơ .md</button><button class="outline" id="print">In hoặc lưu PDF</button></div></div>
+<div id="fields"></div>
+<div id="rubric"></div>
+</section>
+</main>
+<noscript>Cần bật JavaScript để tự chấm và lưu bài.</noscript>
+<script src="bank.js"></script><script src="grade.js"></script><script src="lab.js"></script>
+</body></html>
