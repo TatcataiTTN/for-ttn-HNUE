@@ -40,11 +40,18 @@ function result(q){
 }
 function render(){
   const page=location.hash.slice(1).toLowerCase()||'a'
-  section=page==='hoso'?'hoso':page.startsWith('b')?'b':'a'
+  section=/^hoso(?:-(?:[1-9]|1[0-2]))?$/.test(page)?'hoso':page.startsWith('b')?'b':'a'
   document.querySelectorAll('#tabs a').forEach(a=>a.dataset.tab===section?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
   $('practice').hidden=section==='hoso'
   $('portfolio').hidden=section!=='hoso'
-  if(section==='hoso'){summary();return}
+  if(section==='hoso'){summary()
+    let k=Number(page.slice(5))-1
+    if(k>=0)requestAnimationFrame(()=>{
+      const field=document.querySelectorAll('[data-field]')[k]
+      field.focus({preventScroll:true})
+      field.scrollIntoView({block:'center'})
+    })
+    return}
   group=items(section)
   index=keys.includes(page)?keys.indexOf(page):bank.indexOf(group[0])
   const q=bank[index],saved=state.answers[keys[index]]||''
