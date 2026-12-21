@@ -12,9 +12,12 @@
   <span class="crumbs"><a href="../../index.html">Trang chủ</a> / Module 01</span>
 </div>
 <div class="wrap">
-  <h1>01 · Quan sát thiên văn & các cửa sổ khí quyển</h1>
-  <p class="lead">Nguồn: <code>ptanh_part1_introduction.pdf</code>, slide 5–36. Đối chiếu:
-  Bradt, <i>Astronomy Methods</i>, hình 2.1 (tr.26) &amp; hình 2.2 (tr.30).</p>
+  <h1>01 · Khí quyển: cửa sổ quan sát, khúc xạ, seeing & tiêu tán</h1>
+  <p class="lead">Nguồn: <code>ptanh_part1_introduction.pdf</code> slide 5–36 (mục 1–6) và
+  <code>ptanh_part2_detectors_atmosphere.pdf</code> slide 31–83 (mục 7–11). Xem giảng từng slide tại
+  <a href="../../lectures/part1.html">Lecture Walkthrough Part 1</a> và
+  <a href="../../lectures/part2.html">Part 2</a>. Đối chiếu: Bradt, <i>Astronomy Methods</i>, hình 2.1
+  (tr.26) &amp; hình 2.2 (tr.30).</p>
 
   <nav class="toc card">
     <b>Mục lục</b>
@@ -25,7 +28,13 @@
       <li><a href="#hongoai">4. Hồng ngoại</a></li>
       <li><a href="#quanghoc">5. Cửa sổ quang học</a></li>
       <li><a href="#uv-xray-gamma">6. Tử ngoại, tia X, tia gamma</a></li>
-      <li><a href="#quiz">7. Tự kiểm tra</a></li>
+      <li><a href="#khuc-xa">7. Khí quyển như thấu kính: khúc xạ & hệ tọa độ</a></li>
+      <li><a href="#seeing">8. Khí quyển như môi trường nhiễu loạn: Seeing</a></li>
+      <li><a href="#ao">9. Quang học thích nghi & Lucky imaging</a></li>
+      <li><a href="#tieu-tan">10. Khí quyển như đám mây khí: Tiêu tán (Extinction)</a></li>
+      <li><a href="#do-sang-nen">11. Tiêu tán liên sao & Độ sáng nền trời</a></li>
+      <li><a href="#calc2">12. Máy tính tương tác: tọa độ & tiêu tán</a></li>
+      <li><a href="#quiz">13. Tự kiểm tra</a></li>
     </ul>
   </nav>
 
@@ -132,7 +141,198 @@
     ứng Cherenkov, một ngoại lệ dễ gây nhầm lẫn khi học.</p>
   </div>
 
-  <h2 id="quiz">7. Tự kiểm tra</h2>
+  <h2 id="khuc-xa">7. Khí quyển như thấu kính: khúc xạ & hệ tọa độ</h2>
+  <p>Phần 2 của bài giảng (<code>ptanh_part2</code>) mở đầu bằng cách chia khí quyển thành 3 vai trò vật
+  lý khác nhau (slide 33): <b>(1)</b> thấu kính sắc màu (khúc xạ), <b>(2)</b> môi trường thống kê nhiễu
+  loạn (seeing), <b>(3)</b> đám mây khí (hấp thụ & phát xạ). Mục này bàn vai trò (1).</p>
+  <div class="quote">
+    "The atmosphere absorbs at many wavelengths. There are two major 'windows' for ground-based
+    astronomy: optical/near-IR and radio." <cite>— ptanh_part2, slide 32 (nhắc lại ý ở mục 2)</cite>
+  </div>
+  <p>Khúc xạ khí quyển bẻ cong tia sáng về phía thiên đỉnh, khiến thiên thể trông "cao hơn" vị trí thật
+  — hiệu ứng này phụ thuộc bước sóng (khúc xạ vi sai, DCR): đồ thị thật trên slide 36 cho thấy ở quang
+  học (0.35–1.0 μm) khúc xạ lệch tới hơn 2 arcsec ở thiên đỉnh cách 60°, trong khi ở near-IR (1–5 μm)
+  cùng điều kiện chỉ lệch khoảng 0.03 arcsec (trục y nhỏ hơn 10 lần) — đây là lý do máy quang phổ
+  trường rộng (vd Keck ESI) phải hiệu chỉnh DCR khi quan sát xa thiên đỉnh (xem thêm Filippenko 1982,
+  PASP 94, 715, trích ở slide 39 như ví dụ thực tế trên kính KECK).</p>
+
+  <h3>Chuyển đổi hệ tọa độ chân trời ↔ xích đạo (Alt-az ↔ HA-Dec)</h3>
+  <p>Slide 37 cho công thức lượng giác cầu đầy đủ, với H là góc giờ (hour angle), φ vĩ độ người quan
+  sát, δ xích vĩ sao, a độ cao (altitude), A phương vị (azimuth):</p>
+  <div class="formula">
+    H = t − α<br>
+    sin(a) = sin(δ)·sin(φ) + cos(δ)·cos(φ)·cos(H)<br>
+    sin(A) = −sin(H)·cos(δ) / cos(a)<br>
+    cos(A) = [sin(δ) − sin(φ)·sin(a)] / [cos(φ)·cos(a)]
+  </div>
+  <p>Khi sao đi qua kinh tuyến trời (culmination, H=0), công thức rút gọn còn:</p>
+  <div class="formula">a_max = 90° − |φ − δ|</div>
+  <p>(đã kiểm chứng bằng <code>data/verify/verify_part2_and_classic_formulas.py</code>: công thức đầy
+  đủ tại H=0 cho đúng kết quả của công thức rút gọn). Đây chính là công thức "kinh điển" dùng để tính
+  <b>độ cao cực đại của một sao</b> và điều kiện <b>sao quanh cực (circumpolar)</b>: một sao ở bán cầu
+  Bắc không bao giờ lặn tại vĩ độ φ nếu δ ≥ 90° − φ. Ví dụ tại Hà Nội (φ≈21°N): ngưỡng circumpolar là
+  δ ≥ 69°N — chỉ các sao rất gần cực Bắc trời (như các sao trong chòm Tiểu Hùng gần Polaris) mới không
+  bao giờ lặn.</p>
+
+  <h2 id="seeing">8. Khí quyển như môi trường nhiễu loạn: Seeing</h2>
+  <div class="quote">
+    "Earth's atmosphere is turbulent due to airflows. As a result wavefronts through the atmosphere
+    are subjected to the random phase delays." <cite>— ptanh_part2, slide 44</cite>
+  </div>
+  <p>Khí quyển không phải môi trường tĩnh: chiết suất biến thiên theo nhiệt độ/áp suất tạo ra các "túi
+  khí" (cell) làm méo mặt sóng ánh sáng tới (wavefront corrugation). Hai hệ quả quan sát được (slide
+  46): <b>scintillation</b> (độ sáng sao nhấp nháy) và <b>seeing</b> (vị trí/kích thước ảnh sao biến
+  động). Với kính mặt đất, giới hạn nhiễu xạ lý thuyết (1.22λ/D = 0.05″ cho kính 2.4 m ở quang học,
+  slide 47 — đã kiểm chứng khớp công thức Rayleigh ở Module 02) hiếm khi đạt được: ảnh thực tế bị
+  scintillation, nhoè (blurring), và dao động vị trí (image motion) do khí quyển áp đặt.</p>
+  <p>Trong một lần phơi sáng dài, các dao động này trộn lại thành một hình gần-Gauss; độ rộng tại nửa
+  cực đại (FWHM) của hình đó được gọi là <b>seeing</b> (lưu ý: FWHM ≠ độ lệch chuẩn σ — slide 49 nhấn
+  mạnh đây là lỗi hay gặp). Profile thật không hẳn Gauss: có "cánh" mở rộng do nhiễu xạ, phản xạ trong
+  kính, tán xạ trong khí quyển, sai số bám đuổi (ví dụ thật slide 50–51: hình các sao trong CFHT/M25
+  có quầng sáng mở rộng do phản xạ giữa các thấu kính).</p>
+
+  <h3>Tham số Fried r₀ và tỉ số D/r₀</h3>
+  <p>Fried's coherence length r₀ là khoảng cách trong đó sai lệch pha mặt sóng bằng 1 radian (slide
+  53). Ảnh hưởng của nhiễu loạn phụ thuộc tỉ số D/r₀ (D = đường kính kính): mô phỏng của Nick Kaiser
+  (slide 53, r₀=40 cm) cho thấy kính 1 m gần như không bị ảnh hưởng, kính 2 m bắt đầu méo, kính 8 m ảnh
+  vỡ thành nhiều đốm sáng lấp lánh (speckle) — minh hoạ trực quan cho lý do kính càng lớn càng cần
+  quang học thích nghi.</p>
+  <div class="pending-note">
+    ⚠️ Slide 53 còn cho công thức số <code>r₀ ≈ 0.114×(λ·cos z/550)^0.6 m</code>, nhưng áp vào chính ví
+    dụ mô phỏng trên cùng slide (λ=550 nm, thiên đỉnh) chỉ ra r₀≈0.114 m — KHÔNG khớp với r₀=0.40 m mà
+    slide dùng cho mô phỏng 0.25″ seeing. Slide 55 lại nêu quy luật r₀∝λ^(6/5) và ví dụ "r₀ ở 2000 nm
+    gấp 5.9 lần ở 500 nm", trong khi tính trực tiếp 4^(6/5) chỉ ra 5.28 lần. Cả hai chỗ đều được giữ
+    nguyên văn ở đây và gắn cờ là KHÔNG khớp nội bộ (có thể do làm tròn hoặc định nghĩa r₀ khác nhau
+    giữa các nguồn mà bài giảng gộp lại) — xem <code>data/verify/verify_part2_and_classic_formulas.py</code>.
+    Quan hệ seeing(arcsec) ≈ (λ/r₀)×206265 với r₀=0.40 m ở λ=500 nm (bước sóng chuẩn tham chiếu V-band)
+    cho 0.258″, khớp tốt với 0.25″ mà slide công bố.
+  </div>
+  <p>Khi D/r₀ nhỏ (2–5), một bộ chỉnh "tip-tilt" đơn giản (gương phẳng nghiêng theo 2 trục để giữ ảnh ở
+  tâm) đã cải thiện đáng kể chất lượng ảnh (slide 54) — đây là bậc thấp nhất của quang học thích nghi.
+  Thời gian kết hợp (coherence time) τ₀ = 0.31 r₀/⟨V⟩ (⟨V⟩ là tốc độ gió trung bình theo độ cao, slide
+  55) cho biết tốc độ khí quyển biến đổi — vì vậy quang học thích nghi phải hoạt động ở quy mô mili
+  giây.</p>
+  <p>Nguồn gây seeing không chỉ ở khí quyển cao (slide 56): còn có "local seeing" (dòng khí quanh đài
+  quan sát) và "dome seeing" (điều kiện trong vòm, giao diện vòm/ngoài trời) — và "mirror seeing" khi
+  gương chính ấm hơn không khí trong vòm tạo đối lưu cục bộ (slide 63, khắc phục bằng làm lạnh gương
+  hoặc thổi khí qua bề mặt). Dome seeing giảm bằng vòm hình vuông, khe hẹp, cửa sổ, tấm chắn gió (~0.2″);
+  seeing cũng xấu hơn khi airmass cao (slide 61).</p>
+
+  <h2 id="ao">9. Quang học thích nghi & Lucky imaging</h2>
+  <p>Mục tiêu của quang học thích nghi (AO) là đạt tỉ số Strehl càng gần 1 càng tốt (slide 54). Hệ
+  thống thực tế gồm (slide 57): quang học chuẩn trực, gương biến dạng (phase corrector, nhiều cơ cấu
+  áp điện), bộ tách chùm (dichroic hoặc pickoff gửi sao tham chiếu riêng), cảm biến mặt sóng (thường là
+  CCD frame-transfer tốc độ cao), vòng điều khiển, và camera khoa học. Nếu không có sao dẫn đường tự
+  nhiên đủ sáng gần mục tiêu, hệ thống tạo "sao nhân tạo" bằng tia laser ở độ cao ~100 km trong khí
+  quyển (slide 58) — vòng phản hồi (feedback loop) liên tục sửa sai số của chu kỳ trước (slide 59).
+  Hiệu quả thực tế: ảnh hồng ngoại vùng trung tâm Ngân Hà rõ rệt hơn hẳn khi bật AO (slide 60).</p>
+  <p><b>Lucky imaging</b> (slide 64): dùng camera tốc độ cao, thời gian phơi sáng cực ngắn (≤100 ms) để
+  "đóng băng" khí quyển trong từng khung hình, sau đó chọn và cộng dồn những khung hình chất lượng tốt
+  nhất (vd 500 ảnh tốt nhất trong 50.000 ảnh/40 giây) — cho chất lượng ảnh tốt hơn hẳn so với 1 ảnh phơi
+  sáng dài 21 phút hay 1 ảnh đơn thông thường.</p>
+
+  <h2 id="tieu-tan">10. Khí quyển như đám mây khí: Tiêu tán (Extinction)</h2>
+  <p>Vai trò thứ 3 của khí quyển (slide 65): một đám mây khí hấp thụ và phát xạ ánh sáng. Thông lượng
+  quan sát được f liên hệ với thông lượng sao thật ngoài khí quyển f₀ qua độ truyền qua của khí quyển
+  (T_λ), hiệu suất kính+đầu dò (R_λ), và độ truyền qua của filter (S_λ) (slide 66).</p>
+  <div class="formula">m_λ,true = m_λ,obs − k_λ·X</div>
+  <p>với X là airmass và k hệ số tiêu tán, phụ thuộc mạnh vào bước sóng, thời gian và địa điểm — phải
+  đo lại cho mỗi đêm quan sát (slide 67). Xấp xỉ phẳng song song (tốt khi z≤60°, slide 69–70):</p>
+  <div class="formula">X = sec(z) &nbsp;(z=0→X=1, z=60°→X=2)</div>
+  <p>Mô hình vỏ cầu chính xác hơn ở z lớn: z=90° (chân trời) cho X≈38 lần khí quyển (slide 68), vượt xa
+  giá trị sec(90°) phân kỳ của xấp xỉ phẳng song song — một bẫy hay gặp là dùng sec(z) ở gần chân trời,
+  trong khi slide gốc nói rõ con số 38 đến từ mô hình vỏ cầu riêng, không phải sec(z). Quan hệ giữa z
+  và tọa độ (slide 70, cùng họ công thức với mục 7):</p>
+  <div class="formula">cos(z) = sin(φ)·sin(δ) + cos(φ)·cos(δ)·cos(h)</div>
+  <p>Hệ số tiêu tán chuẩn UBVRI điển hình (slide 71, mag/airmass):</p>
+  <table>
+    <tr><th>Filter</th><th>U</th><th>B</th><th>V</th><th>I</th></tr>
+    <tr><td>k (mag/airmass)</td><td>0.50</td><td>0.25</td><td>0.20</td><td>0.05</td></tr>
+  </table>
+  <p>k giảm dần từ xanh (U) sang đỏ (I) — nghĩa là <b>airmass càng cao, sao càng có vẻ đỏ hơn</b> (hiệu
+  ứng màu do tiêu tán, slide 72). Hiệu chỉnh bậc 1 (first-order extinction, slide 73): v₀=v−k″X,
+  (b−v)₀=(b−v)−k″_bv·X — xác định k″ bằng cách theo dõi 1 sao qua nhiều airmass khác nhau, k″ chính là
+  độ dốc của đường thẳng cấp sao theo X. Sau đó, để quy đổi sang hệ chuẩn (standard system), cần thêm
+  hệ số chuyển đổi ε, μ, ψ xác định bằng sao chuẩn đã biết cấp sao (slide 74).</p>
+
+  <h2 id="do-sang-nen">11. Tiêu tán liên sao & Độ sáng nền trời</h2>
+  <p><b>Tiêu tán liên sao (Interstellar extinction, slide 77):</b> lớn nhất ở bước sóng ngắn, nhỏ nhất
+  ở bước sóng dài; hướng về tâm Ngân Hà có tới khoảng 30 cấp sao tiêu tán thị giác — vì vậy vùng tiêu
+  tán cao phải quan sát ở hồng ngoại/radio. Đường cong tiêu tán có một "bướu" đặc trưng ở 2200 Å, có
+  thể do hạt than chì (graphite) hình cầu trong môi trường liên sao.</p>
+  <p><b>Độ sáng nền trời (Sky Brightness, slide 78):</b> tán xạ ánh trăng/ánh sáng nhân tạo làm bầu
+  trời đêm sáng hơn. Bảng thật từ slide 78 (độ sáng bề mặt bầu trời đêm, mag/arcsec², theo tuổi Mặt
+  Trăng):</p>
+  <table>
+    <tr><th>Tuổi Mặt Trăng (ngày)</th><th>μ(B) mag/arcsec²</th><th>μ(R) mag/arcsec²</th></tr>
+    <tr><td>0 (trăng non)</td><td>22.7</td><td>20.9</td></tr>
+    <tr><td>7 (bán nguyệt)</td><td>21.6</td><td>19.7</td></tr>
+    <tr><td>14 (trăng tròn)</td><td>19.5</td><td>19.9</td></tr>
+  </table>
+  <p>Lưu ý bẫy đọc bảng: μ (độ sáng bề mặt) càng <b>nhỏ</b> nghĩa là bầu trời càng <b>sáng</b> (cùng quy
+  ước ngược của thang cấp sao, xem Module 05) — nên "trăng tròn" cho μ(B)=19.5 (số nhỏ nhất, trời sáng
+  nhất), đúng với trực giác "trăng tròn làm bầu trời sáng hơn".</p>
+  <p>Slide 82 còn cho một bảng so sánh thật giữa các đài quan sát (độ sáng nền trời đêm không trăng,
+  tại thiên đỉnh, theo Patat 2003) — dữ liệu này giải thích trực tiếp vì sao các đài lớn đặt ở chính
+  những nơi này:</p>
+  <table>
+    <tr><th>Đài quan sát</th><th>U</th><th>B</th><th>V</th><th>R</th><th>I</th></tr>
+    <tr><td>La Silla (Chile)</td><td>—</td><td>22.8</td><td>21.7</td><td>20.8</td><td>19.5</td></tr>
+    <tr><td>Kitt Peak (Arizona)</td><td>—</td><td>22.9</td><td>21.9</td><td>—</td><td>—</td></tr>
+    <tr><td>Cerro Tololo (Chile)</td><td>22.0</td><td>22.7</td><td>21.8</td><td>20.9</td><td>19.9</td></tr>
+    <tr><td>Calar Alto (Tây Ban Nha)</td><td>22.2</td><td>22.6</td><td>21.5</td><td>20.6</td><td>18.7</td></tr>
+    <tr><td>La Palma (Canary)</td><td>22.0</td><td>22.7</td><td>21.9</td><td>21.0</td><td>20.0</td></tr>
+    <tr><td>Mauna Kea (Hawaii)</td><td>—</td><td>22.8</td><td>21.9</td><td>—</td><td>—</td></tr>
+    <tr><td>Paranal (Chile, VLT)</td><td>22.3</td><td>22.6</td><td>21.6</td><td>20.9</td><td>19.7</td></tr>
+  </table>
+  <p>Đơn vị mag/arcsec² — số càng lớn, nền trời càng tối (tốt cho quan sát vật mờ). Paranal/La Silla
+  (Chile) và Mauna Kea/La Palma — đúng những địa điểm đã nhắc tới ở mục 5 khi liệt kê các kính quang
+  học lớn nhất (VLT, Keck/Subaru, GTC) — không phải ngẫu nhiên: địa điểm được chọn đặt kính chính vì
+  nền trời tối hơn hẳn so với U,B ở Calar Alto hay Cerro Tololo.</p>
+  <p>Ngoài tán xạ ánh trăng, nền trời còn có
+  <b>phát xạ</b> tự nhiên (oxy, OH — airglow) và nhân tạo (đèn hơi thuỷ ngân, natri — slide 80), cùng
+  <b>ánh sáng hoàng đạo</b> (Zodiacal light, slide 81) — ánh sáng Mặt Trời tán xạ bởi bụi liên hành
+  tinh trong mặt phẳng hoàng đạo, thấy rõ trên bản đồ toàn bầu trời COBE-DIRBE.</p>
+
+  <div class="card">
+    <h3>💡 Giải thích thêm cho người mới bắt đầu</h3>
+    <p>Hãy hình dung khí quyển đóng 3 vai trò khác nhau trong cùng một đêm quan sát: nó là <b>thấu
+    kính</b> (bẻ cong và tán sắc ánh sáng theo bước sóng — mục 7), nó là <b>màn sương chuyển động</b>
+    (làm nhoè và rung ảnh theo thời gian thực — mục 8-9), và nó là <b>tấm lọc kiêm đèn nền</b> (vừa hấp
+    thụ bớt ánh sáng sao vừa tự phát sáng thêm vào nền trời — mục 10-11). Ba vai trò này đòi hỏi ba
+    cách xử lý số liệu hoàn toàn khác nhau: hiệu chỉnh tọa độ (mục 7), hiệu chỉnh/khử nhoè bằng AO hay
+    lucky imaging (mục 8-9), và hiệu chỉnh trắc quang bằng airmass + trừ nền trời (mục 10-11) — đây
+    chính là lý do vì sao "Atmosphere" chiếm nguyên một buổi thực hành riêng trong đề cương môn học
+    (slide 2-3).</p>
+  </div>
+
+  <h2 id="calc2">12. Máy tính tương tác: tọa độ & tiêu tán</h2>
+  <p style="font-size:.9rem;color:#667">Công thức đã kiểm chứng trong
+  <code>data/verify/verify_part2_and_classic_formulas.py</code>.</p>
+
+  <div class="calc" id="calc-altitude">
+    <h3>🧭 Độ cao từ (φ, δ, H) — và độ cao cực đại khi qua kinh tuyến</h3>
+    <div class="row">
+      <div><label>Vĩ độ người quan sát φ (độ, Bắc dương)</label><input type="number" id="alt-phi" value="21" step="any"></div>
+      <div><label>Xích vĩ sao δ (độ)</label><input type="number" id="alt-delta" value="30" step="any"></div>
+      <div><label>Góc giờ H (độ, 15°/giờ)</label><input type="number" id="alt-H" value="0" step="any"></div>
+    </div>
+    <button type="button">Tính độ cao</button>
+    <div class="result" id="alt-result"></div>
+  </div>
+
+  <div class="calc" id="calc-extinction">
+    <h3>🌫️ Airmass & hiệu chỉnh tiêu tán khí quyển</h3>
+    <div class="row">
+      <div><label>Góc thiên đỉnh z (độ)</label><input type="number" id="ex-z" value="45" step="any"></div>
+      <div><label>Cấp sao quan sát m_obs</label><input type="number" id="ex-mobs" value="12.5" step="any"></div>
+      <div><label>Hệ số tiêu tán k (mag/airmass, vd V: 0.20)</label><input type="number" id="ex-k" value="0.20" step="any"></div>
+    </div>
+    <button type="button">Tính airmass & m₀</button>
+    <div class="result" id="ex-result"></div>
+  </div>
+
+  <h2 id="quiz">13. Tự kiểm tra</h2>
   <div class="quiz">
     <div class="quiz-q" data-correct="1">
       <p><b>Câu 1.</b> Theo slide 10, hai cửa sổ khí quyển lớn nhất cho quan sát mặt đất là?</p>
@@ -170,13 +370,64 @@
         <label><input type="radio" name="q4"> Bức xạ Cherenkov từ mưa hạt thứ cấp trong khí quyển</label>
       </div>
     </div>
+    <div class="quiz-q" data-correct="3">
+      <p><b>Câu 5.</b> Tại một vĩ độ φ=21°N, một sao có xích vĩ δ=30° đạt độ cao cực đại khi qua kinh
+      tuyến trời là:</p>
+      <div class="opts">
+        <label><input type="radio" name="q5"> 90°</label>
+        <label><input type="radio" name="q5"> 30°</label>
+        <label><input type="radio" name="q5"> 69°</label>
+        <label><input type="radio" name="q5"> 81° (=90°−|21°−30°|)</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>Câu 6.</b> FWHM dùng để đặc trưng cho "seeing" có quan hệ với độ lệch chuẩn σ của phân bố
+      Gauss như thế nào?</p>
+      <div class="opts">
+        <label><input type="radio" name="q6"> FWHM luôn bằng chính σ</label>
+        <label><input type="radio" name="q6"> FWHM khác σ (FWHM ≈ 2.355σ cho phân bố Gauss) — nhầm hai đại lượng là lỗi hay gặp</label>
+        <label><input type="radio" name="q6"> FWHM không liên quan gì tới σ</label>
+        <label><input type="radio" name="q6"> FWHM luôn nhỏ hơn σ</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="2">
+      <p><b>Câu 7.</b> Xấp xỉ phẳng song song X=sec(z) phù hợp dùng trong khoảng nào, theo slide gốc?</p>
+      <div class="opts">
+        <label><input type="radio" name="q7"> Mọi z, kể cả gần chân trời (z→90°)</label>
+        <label><input type="radio" name="q7"> Chỉ z=0°</label>
+        <label><input type="radio" name="q7"> z ≤ 60°; gần chân trời cần mô hình vỏ cầu (X≈38 ở z=90°, không phải sec(90°))</label>
+        <label><input type="radio" name="q7"> Chỉ dùng được ở bán cầu Nam</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="0">
+      <p><b>Câu 8.</b> Theo bảng hệ số tiêu tán UBVRI (slide 71), airmass càng cao thì màu sao biểu
+      kiến sẽ:</p>
+      <div class="opts">
+        <label><input type="radio" name="q8"> Đỏ hơn (vì k lớn hơn ở bước sóng ngắn → U,B bị tiêu tán mạnh hơn V,I)</label>
+        <label><input type="radio" name="q8"> Xanh hơn</label>
+        <label><input type="radio" name="q8"> Không đổi màu, chỉ mờ đi</label>
+        <label><input type="radio" name="q8"> Luôn chuyển thành màu trắng</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>Câu 9.</b> (Bổ sung) Theo bảng độ sáng nền trời (slide 78), đêm trăng tròn (tuổi 14 ngày) so
+      với đêm trăng non (tuổi 0 ngày) ở dải B:</p>
+      <div class="opts">
+        <label><input type="radio" name="q9"> μ(B) lớn hơn → trời tối hơn</label>
+        <label><input type="radio" name="q9"> μ(B) nhỏ hơn (19.5 so với 22.7) → trời sáng hơn</label>
+        <label><input type="radio" name="q9"> μ(B) không đổi</label>
+        <label><input type="radio" name="q9"> Không đo được ở dải B</label>
+      </div>
+    </div>
     <button class="btn-check">Chấm điểm</button>
     <div class="quiz-score"></div>
   </div>
 
-  <p style="margin-top:2em"><a href="../02-kinh-thien-van-quang-hoc/index.html">→ Tiếp theo: Module 02 — Kính thiên văn & Quang học</a></p>
+  <p style="margin-top:2em"><a href="../02-kinh-thien-van-quang-hoc/index.html">→ Tiếp theo: Module 02 — Kính thiên văn & Quang học</a> ·
+  <a href="../03-detectors-ccd/index.html">Module 03 — Đầu dò CCD</a></p>
 </div>
 <footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
 <script src="../../_shared/quiz.js"></script>
+<script src="../../_shared/calc.js"></script>
 </body>
 </html>

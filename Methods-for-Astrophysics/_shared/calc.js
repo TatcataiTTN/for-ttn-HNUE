@@ -122,10 +122,120 @@ function initDistanceModulusCalc() {
   });
 }
 
+// --- Detectors / CCD (Module 03) ---
+// lambda_max (um) = 1.24 / Eg(eV)  (verified: Si Eg=1.11eV -> 1.117um, slide rounds to 1.12um)
+function initBandGapCalc() {
+  const form = document.getElementById("calc-bandgap");
+  if (!form) return;
+  form.querySelector("button").addEventListener("click", () => {
+    const Eg = parseFloat(document.getElementById("bg-eg").value);
+    const out = document.getElementById("bg-result");
+    if (!Eg || Eg <= 0) {
+      out.textContent = "Nhập độ rộng vùng cấm Eg (eV) dương.";
+      out.className = "result show";
+      out.style.background = "#fdeeee";
+      out.style.color = "#d14343";
+      return;
+    }
+    const lambdaMax = 1.24 / Eg;
+    out.innerHTML = `λ_max = 1.24 / Eg = <b>${lambdaMax.toFixed(3)} μm</b> — photon có bước sóng dài hơn giá trị này không đủ năng lượng để bứt electron hoá trị lên vùng dẫn.`;
+    out.className = "result show";
+    out.style.background = "#eefaf1";
+    out.style.color = "#1f9d55";
+  });
+}
+
+// Noise after co-adding N bias/dark frames: sigma_N = sigma_1 / sqrt(N)
+function initCoaddNoiseCalc() {
+  const form = document.getElementById("calc-coadd");
+  if (!form) return;
+  form.querySelector("button").addEventListener("click", () => {
+    const sigma1 = parseFloat(document.getElementById("ca-sigma").value);
+    const n = parseFloat(document.getElementById("ca-n").value);
+    const out = document.getElementById("ca-result");
+    if (!sigma1 || sigma1 <= 0 || !n || n <= 0) {
+      out.textContent = "Nhập nhiễu 1 ảnh và số ảnh N hợp lệ.";
+      out.className = "result show";
+      out.style.background = "#fdeeee";
+      out.style.color = "#d14343";
+      return;
+    }
+    const sigmaN = sigma1 / Math.sqrt(n);
+    out.innerHTML = `Co-add ${n} ảnh zero/dark → nhiễu còn lại σ_N = σ₁/√N = <b>${sigmaN.toFixed(3)}</b> (cùng đơn vị với σ₁), giảm ${Math.sqrt(n).toFixed(2)}× so với 1 ảnh đơn.`;
+    out.className = "result show";
+    out.style.background = "#eefaf1";
+    out.style.color = "#1f9d55";
+  });
+}
+
+// --- Atmosphere: coordinates & extinction (Module 01, Part 2) ---
+// Alt-az from HA-Dec (slide 37 of Part 2): sin(a)=sin(d)sin(phi)+cos(d)cos(phi)cos(H)
+// verified against the culmination identity 90-|phi-delta| in
+// data/verify/verify_part2_and_classic_formulas.py
+function initAltitudeCalc() {
+  const form = document.getElementById("calc-altitude");
+  if (!form) return;
+  form.querySelector("button").addEventListener("click", () => {
+    const phi = parseFloat(document.getElementById("alt-phi").value);
+    const delta = parseFloat(document.getElementById("alt-delta").value);
+    const H = parseFloat(document.getElementById("alt-H").value);
+    const out = document.getElementById("alt-result");
+    if ([phi, delta, H].some((v) => isNaN(v))) {
+      out.textContent = "Nhập đủ vĩ độ φ, xích vĩ δ, góc giờ H (độ).";
+      out.className = "result show";
+      out.style.background = "#fdeeee";
+      out.style.color = "#d14343";
+      return;
+    }
+    const toRad = (d) => (d * Math.PI) / 180;
+    const toDeg = (r) => (r * 180) / Math.PI;
+    const phiR = toRad(phi), deltaR = toRad(delta), HR = toRad(H);
+    const sinA = Math.sin(deltaR) * Math.sin(phiR) + Math.cos(deltaR) * Math.cos(phiR) * Math.cos(HR);
+    const altitude = toDeg(Math.asin(sinA));
+    const airmass = altitude > 0 ? 1 / Math.sin(toRad(altitude)) : NaN;
+    const maxAlt = 90 - Math.abs(phi - delta);
+    out.innerHTML = `Độ cao a = <b>${altitude.toFixed(2)}°</b> (z = ${(90 - altitude).toFixed(2)}°)` +
+      (altitude > 0 ? ` &nbsp;→&nbsp; airmass X ≈ <b>${airmass.toFixed(3)}</b> (xấp xỉ phẳng song song)` : ` &nbsp;(sao đang ở dưới chân trời)`) +
+      `<br>Độ cao cực đại khi qua kinh tuyến (H=0): <b>${maxAlt.toFixed(2)}°</b> (= 90° − |φ−δ|)`;
+    out.className = "result show";
+    out.style.background = "#eefaf1";
+    out.style.color = "#1f9d55";
+  });
+}
+
+// Airmass (plane-parallel, sec z) + extinction correction: m0 = m_obs - k*X
+function initExtinctionCalc() {
+  const form = document.getElementById("calc-extinction");
+  if (!form) return;
+  form.querySelector("button").addEventListener("click", () => {
+    const z = parseFloat(document.getElementById("ex-z").value);
+    const mObs = parseFloat(document.getElementById("ex-mobs").value);
+    const k = parseFloat(document.getElementById("ex-k").value);
+    const out = document.getElementById("ex-result");
+    if ([z, mObs, k].some((v) => isNaN(v)) || z < 0 || z >= 90) {
+      out.textContent = "Nhập z (0-89.9°), cấp sao quan sát, và hệ số tiêu tán k hợp lệ.";
+      out.className = "result show";
+      out.style.background = "#fdeeee";
+      out.style.color = "#d14343";
+      return;
+    }
+    const X = 1 / Math.cos((z * Math.PI) / 180);
+    const m0 = mObs - k * X;
+    out.innerHTML = `Airmass X = sec(z) = <b>${X.toFixed(3)}</b> &nbsp;→&nbsp; cấp sao đã hiệu chỉnh tiêu tán m₀ = m_obs − kX = <b>${m0.toFixed(3)}</b> mag ${z > 60 ? "<br><span style='color:#d14343'>⚠️ z&gt;60°: xấp xỉ phẳng song song sec(z) kém chính xác, nên dùng mô hình vỏ cầu.</span>" : ""}`;
+    out.className = "result show";
+    out.style.background = "#eefaf1";
+    out.style.color = "#1f9d55";
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initRayleighCalc();
   initPlateScaleCalc();
   initLightGatheringCalc();
   initPogsonCalc();
   initDistanceModulusCalc();
+  initBandGapCalc();
+  initCoaddNoiseCalc();
+  initAltitudeCalc();
+  initExtinctionCalc();
 });
