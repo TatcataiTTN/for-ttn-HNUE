@@ -47,6 +47,13 @@
       phân giải, chuyển động riêng, hệ tọa độ) — có bộ lọc, chấm điểm, lưu tiến độ.
       <a href="exercises/spherical-astrometry/index.html"><b>→ Mở Ngân hàng bài tập</b></a></p>
     </div>
+    <div class="card">
+      <h3 style="margin-top:0">📗 Ngân hàng bài tập Kitchin & Bradt</h3>
+      <p>40 câu trắc nghiệm + 15 câu tự luận về Đầu dò, Quang học, Khí quyển, Trắc quang — 9 câu tự luận
+      là <b>câu gốc thật</b> trích từ hai giáo trình tham khảo (có trích trang), phần còn lại là câu hỏi
+      lý thuyết/công thức mới, bao gồm cả chủ đề dải bước sóng/tần số cho các nhiệm vụ quan sát khác nhau.
+      <a href="exercises/detectors-optics-atmosphere/index.html"><b>→ Mở Ngân hàng bài tập</b></a></p>
+    </div>
   </div>
 
   <h2>Danh sách module</h2>
@@ -154,12 +161,22 @@
       <td>Ngân hàng bài tập kinh điển (bổ sung, ngoài 2 file bài giảng)</td>
       <td>Trích dẫn riêng từng câu trong trang Ngân hàng bài tập</td>
     </tr>
+    <tr>
+      <td>C.R. Kitchin, <i>Astrophysical Techniques</i>, 5th ed. — Exercise 1.1 (tr.130), 1.4 (tr.131),
+      1.7 (tr.153), 3.1, 3.2 (tr.356–357); Bradt, <i>Astronomy Methods</i> — Problem 2.42 (tr.33), 5.41,
+      5.42, 5.51 (tr.129)</td>
+      <td>Ngân hàng bài tập Kitchin & Bradt (9/15 câu tự luận là câu gốc, có trích trang)</td>
+      <td>Trích dẫn riêng từng câu trong trang Ngân hàng bài tập; xem ghi chú đầu <code>bank-data.js</code>
+      cho các phần bài gốc đã chủ động lược bỏ vì không kiểm chứng khớp được với đáp số sách nêu</td>
+    </tr>
   </table>
   <p style="font-size:.88rem;color:#667">Script kiểm chứng công thức (đều chạy bằng <code>python3 -I</code>):
   <code>data/verify/verify_optics_formulas.py</code> (Module 02),
   <code>data/verify/verify_photometry_formulas.py</code> (Module 05),
-  <code>data/verify/verify_part2_and_classic_formulas.py</code> (Module 01 mở rộng, Module 03), và
-  <code>data/verify/verify_classic_exercise_bank.py</code> (toàn bộ 55 câu của Ngân hàng bài tập kinh điển).</p>
+  <code>data/verify/verify_part2_and_classic_formulas.py</code> (Module 01 mở rộng, Module 03),
+  <code>data/verify/verify_classic_exercise_bank.py</code> (toàn bộ 55 câu của Ngân hàng bài tập kinh điển),
+  và <code>data/verify/verify_detectors_optics_bank.py</code> (toàn bộ 55 câu của Ngân hàng bài tập
+  Kitchin & Bradt).</p>
 </div>
 <footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
 </body>
