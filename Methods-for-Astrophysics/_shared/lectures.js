@@ -21,6 +21,47 @@
     });
   }
 
+  const LEVEL_KEY = "astro_pta_level_filter";
+
+  function countVisible() {
+    const cards = document.querySelectorAll(".slide-card");
+    let visible = 0;
+    cards.forEach((c) => {
+      if (getComputedStyle(c).display !== "none") visible++;
+    });
+    return { visible, total: cards.length };
+  }
+
+  function updateLevelCount() {
+    const el = document.querySelector(".level-filter .lf-count");
+    if (!el) return;
+    const { visible, total } = countVisible();
+    el.textContent = `Đang hiện ${visible}/${total} slide`;
+  }
+
+  function applyLevelFilter(level) {
+    document.body.classList.remove("lf-core-plus", "lf-core-only");
+    if (level === "core-plus") document.body.classList.add("lf-core-plus");
+    else if (level === "core-only") document.body.classList.add("lf-core-only");
+    document.querySelectorAll(".level-filter button[data-level]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.level === level);
+    });
+    updateLevelCount();
+  }
+
+  function initLevelFilter() {
+    const bar = document.querySelector(".level-filter");
+    if (!bar) return;
+    const saved = localStorage.getItem(LEVEL_KEY) || "all";
+    applyLevelFilter(saved);
+    bar.querySelectorAll("button[data-level]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        localStorage.setItem(LEVEL_KEY, btn.dataset.level);
+        applyLevelFilter(btn.dataset.level);
+      });
+    });
+  }
+
   function initToggleAllSolutions() {
     const btn = document.getElementById("toggle-all-sol");
     if (!btn) return;
@@ -99,6 +140,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initLangSwitch();
+    initLevelFilter();
     initToggleAllSolutions();
     initLightbox();
   });

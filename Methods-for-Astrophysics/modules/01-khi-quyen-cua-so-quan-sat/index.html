@@ -159,14 +159,32 @@
   <h3>Chuyển đổi hệ tọa độ chân trời ↔ xích đạo (Alt-az ↔ HA-Dec)</h3>
   <p>Slide 37 cho công thức lượng giác cầu đầy đủ, với H là góc giờ (hour angle), φ vĩ độ người quan
   sát, δ xích vĩ sao, a độ cao (altitude), A phương vị (azimuth):</p>
-  <div class="formula">
-    H = t − α<br>
-    sin(a) = sin(δ)·sin(φ) + cos(δ)·cos(φ)·cos(H)<br>
-    sin(A) = −sin(H)·cos(δ) / cos(a)<br>
-    cos(A) = [sin(δ) − sin(φ)·sin(a)] / [cos(φ)·cos(a)]
+  <div class="pd-formula">
+    <div class="pd-formula-label">Chuyển đổi Alt-az ↔ HA-Dec (lượng giác cầu)</div>
+    <div class="pd-formula-math">
+      H = t − α<br>
+      sin(a) = sin(δ)·sin(φ) + cos(δ)·cos(φ)·cos(H)<br>
+      sin(A) = −sin(H)·cos(δ) / cos(a)<br>
+      cos(A) = [sin(δ) − sin(φ)·sin(a)] / [cos(φ)·cos(a)]
+    </div>
   </div>
+  <ul class="pd-legend">
+    <li><b>H</b><span>Góc giờ (hour angle) của thiên thể — âm trước khi qua kinh tuyến, dương sau khi qua</span></li>
+    <li><b>t</b><span>Giờ sao địa phương (Local Sidereal Time, LST)</span></li>
+    <li><b>α, δ</b><span>Xích kinh (right ascension) và xích vĩ (declination) của thiên thể — tọa độ xích đạo, cố định theo sao</span></li>
+    <li><b>φ</b><span>Vĩ độ của người quan sát <span class="ex">Hà Nội: φ≈21°N</span></span></li>
+    <li><b>a, A</b><span>Độ cao (altitude) và phương vị (azimuth) — tọa độ chân trời, thay đổi theo thời gian trong đêm</span></li>
+  </ul>
   <p>Khi sao đi qua kinh tuyến trời (culmination, H=0), công thức rút gọn còn:</p>
-  <div class="formula">a_max = 90° − |φ − δ|</div>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Độ cao cực đại khi qua kinh tuyến (culmination)</div>
+    <div class="pd-formula-math">a_max = 90° − |φ − δ|</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>a_max</b><span>Độ cao của thiên thể đúng lúc nó qua kinh tuyến trời (H=0), cũng là độ cao LỚN NHẤT trong cả đêm</span></li>
+    <li><b>φ</b><span>Vĩ độ người quan sát <span class="ex">Hà Nội φ=21°N, TP.HCM φ≈10.4°N</span></span></li>
+    <li><b>δ</b><span>Xích vĩ của thiên thể <span class="ex">φ=21°, δ=30° → a_max=90−|21−30|=81° (đã kiểm chứng)</span></span></li>
+  </ul>
   <p>(đã kiểm chứng bằng <code>data/verify/verify_part2_and_classic_formulas.py</code>: công thức đầy
   đủ tại H=0 cho đúng kết quả của công thức rút gọn). Đây chính là công thức "kinh điển" dùng để tính
   <b>độ cao cực đại của một sao</b> và điều kiện <b>sao quanh cực (circumpolar)</b>: một sao ở bán cầu
@@ -197,21 +215,37 @@
   (slide 53, r₀=40 cm) cho thấy kính 1 m gần như không bị ảnh hưởng, kính 2 m bắt đầu méo, kính 8 m ảnh
   vỡ thành nhiều đốm sáng lấp lánh (speckle) — minh hoạ trực quan cho lý do kính càng lớn càng cần
   quang học thích nghi.</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Tham số Fried r₀ (công thức số nêu trên slide 53)</div>
+    <div class="pd-formula-math">r₀ ≈ 0.114 × (λ·cos z / 550)<sup>0.6</sup> &nbsp;m</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>r₀</b><span>Chiều dài kết hợp Fried (m) — khoảng cách mà sai lệch pha mặt sóng bằng 1 radian</span></li>
+    <li><b>λ</b><span>Bước sóng quan sát, tính bằng nm</span></li>
+    <li><b>z</b><span>Góc thiên đỉnh</span></li>
+    <li><b>550</b><span>Bước sóng tham chiếu V-band, tính bằng nm, dùng để chuẩn hoá công thức</span></li>
+  </ul>
   <div class="pending-note">
-    ⚠️ Slide 53 còn cho công thức số <code>r₀ ≈ 0.114×(λ·cos z/550)^0.6 m</code>, nhưng áp vào chính ví
-    dụ mô phỏng trên cùng slide (λ=550 nm, thiên đỉnh) chỉ ra r₀≈0.114 m — KHÔNG khớp với r₀=0.40 m mà
-    slide dùng cho mô phỏng 0.25″ seeing. Slide 55 lại nêu quy luật r₀∝λ^(6/5) và ví dụ "r₀ ở 2000 nm
-    gấp 5.9 lần ở 500 nm", trong khi tính trực tiếp 4^(6/5) chỉ ra 5.28 lần. Cả hai chỗ đều được giữ
-    nguyên văn ở đây và gắn cờ là KHÔNG khớp nội bộ (có thể do làm tròn hoặc định nghĩa r₀ khác nhau
-    giữa các nguồn mà bài giảng gộp lại) — xem <code>data/verify/verify_part2_and_classic_formulas.py</code>.
-    Quan hệ seeing(arcsec) ≈ (λ/r₀)×206265 với r₀=0.40 m ở λ=500 nm (bước sóng chuẩn tham chiếu V-band)
-    cho 0.258″, khớp tốt với 0.25″ mà slide công bố.
+    ⚠️ Áp công thức trên vào chính ví dụ mô phỏng cùng slide (λ=550 nm, thiên đỉnh z=0) cho
+    r₀=0.114×(550×1/550)<sup>0.6</sup>=0.114 m — KHÔNG khớp với r₀=0.40 m mà slide dùng cho mô phỏng
+    0.25″ seeing. Slide 55 lại nêu quy luật r₀∝λ^(6/5) và ví dụ "r₀ ở 2000 nm gấp 5.9 lần ở 500 nm",
+    trong khi tính trực tiếp (2000/500)^(6/5) chỉ ra 5.28 lần. Cả hai chỗ đều được giữ nguyên văn ở đây
+    và gắn cờ là KHÔNG khớp nội bộ (có thể do làm tròn hoặc định nghĩa r₀ khác nhau giữa các nguồn mà
+    bài giảng gộp lại) — xem <code>data/verify/verify_part2_and_classic_formulas.py</code>. Quan hệ
+    seeing(arcsec) ≈ (λ/r₀)×206265 với r₀=0.40 m ở λ=500 nm (bước sóng chuẩn tham chiếu V-band) cho
+    0.258″, khớp tốt với 0.25″ mà slide công bố.
   </div>
   <p>Khi D/r₀ nhỏ (2–5), một bộ chỉnh "tip-tilt" đơn giản (gương phẳng nghiêng theo 2 trục để giữ ảnh ở
-  tâm) đã cải thiện đáng kể chất lượng ảnh (slide 54) — đây là bậc thấp nhất của quang học thích nghi.
-  Thời gian kết hợp (coherence time) τ₀ = 0.31 r₀/⟨V⟩ (⟨V⟩ là tốc độ gió trung bình theo độ cao, slide
-  55) cho biết tốc độ khí quyển biến đổi — vì vậy quang học thích nghi phải hoạt động ở quy mô mili
-  giây.</p>
+  tâm) đã cải thiện đáng kể chất lượng ảnh (slide 54) — đây là bậc thấp nhất của quang học thích nghi.</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Thời gian kết hợp khí quyển (coherence time)</div>
+    <div class="pd-formula-math">τ₀ = 0.31 × r₀ / ⟨V⟩</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>τ₀</b><span>Thời gian kết hợp — khoảng thời gian khí quyển còn giữ "giống hệt" chính nó, trước khi nhiễu loạn làm mặt sóng thay đổi đáng kể</span></li>
+    <li><b>r₀</b><span>Chiều dài kết hợp Fried (m), xem công thức trên</span></li>
+    <li><b>⟨V⟩</b><span>Tốc độ gió trung bình theo độ cao, thường lấy ~10 m/s <span class="ex">r₀=0.40m, ⟨V⟩=10m/s → τ₀=0.31×0.40/10≈12.4 ms — đây là lý do quang học thích nghi phải chạy ở quy mô mili giây</span></span></li>
+  </ul>
   <p>Nguồn gây seeing không chỉ ở khí quyển cao (slide 56): còn có "local seeing" (dòng khí quanh đài
   quan sát) và "dome seeing" (điều kiện trong vòm, giao diện vòm/ngoài trời) — và "mirror seeing" khi
   gương chính ấm hơn không khí trong vòm tạo đối lưu cục bộ (slide 63, khắc phục bằng làm lạnh gương
@@ -235,15 +269,37 @@
   <p>Vai trò thứ 3 của khí quyển (slide 65): một đám mây khí hấp thụ và phát xạ ánh sáng. Thông lượng
   quan sát được f liên hệ với thông lượng sao thật ngoài khí quyển f₀ qua độ truyền qua của khí quyển
   (T_λ), hiệu suất kính+đầu dò (R_λ), và độ truyền qua của filter (S_λ) (slide 66).</p>
-  <div class="formula">m_λ,true = m_λ,obs − k_λ·X</div>
-  <p>với X là airmass và k hệ số tiêu tán, phụ thuộc mạnh vào bước sóng, thời gian và địa điểm — phải
-  đo lại cho mỗi đêm quan sát (slide 67). Xấp xỉ phẳng song song (tốt khi z≤60°, slide 69–70):</p>
-  <div class="formula">X = sec(z) &nbsp;(z=0→X=1, z=60°→X=2)</div>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Hiệu chỉnh tiêu tán khí quyển</div>
+    <div class="pd-formula-math">m_λ,true = m_λ,obs − k_λ·X</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>m_λ,true</b><span>Cấp sao "thật" ở đỉnh khí quyển (top of atmosphere), đã khử tiêu tán</span></li>
+    <li><b>m_λ,obs</b><span>Cấp sao đo được trực tiếp từ mặt đất</span></li>
+    <li><b>k_λ</b><span>Hệ số tiêu tán tại bước sóng λ, đơn vị mag/airmass — phụ thuộc mạnh bước sóng, thời gian, địa điểm, phải đo lại mỗi đêm (slide 67)</span></li>
+    <li><b>X</b><span>Airmass — lượng khí quyển thiên thể đi xuyên qua, tính bằng đơn vị "1 airmass = lượng khí quyển ở thiên đỉnh"</span></li>
+  </ul>
+  <p>Xấp xỉ phẳng song song (tốt khi z≤60°, slide 69–70):</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Airmass (xấp xỉ phẳng song song)</div>
+    <div class="pd-formula-math">X = sec(z)</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>X</b><span>Airmass</span></li>
+    <li><b>z</b><span>Góc thiên đỉnh (zenith distance) = 90°− độ cao <span class="ex">z=0°→X=1; z=60°→X=2 (đã kiểm chứng)</span></span></li>
+  </ul>
   <p>Mô hình vỏ cầu chính xác hơn ở z lớn: z=90° (chân trời) cho X≈38 lần khí quyển (slide 68), vượt xa
   giá trị sec(90°) phân kỳ của xấp xỉ phẳng song song — một bẫy hay gặp là dùng sec(z) ở gần chân trời,
   trong khi slide gốc nói rõ con số 38 đến từ mô hình vỏ cầu riêng, không phải sec(z). Quan hệ giữa z
   và tọa độ (slide 70, cùng họ công thức với mục 7):</p>
-  <div class="formula">cos(z) = sin(φ)·sin(δ) + cos(φ)·cos(δ)·cos(h)</div>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Góc thiên đỉnh từ tọa độ</div>
+    <div class="pd-formula-math">cos(z) = sin(φ)·sin(δ) + cos(φ)·cos(δ)·cos(h)</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>z</b><span>Góc thiên đỉnh — chính là cos(z)=sin(a) vì a=90°−z, nên công thức này cùng họ với công thức altitude ở mục 7</span></li>
+    <li><b>φ, δ, h</b><span>Vĩ độ người quan sát, xích vĩ sao, góc giờ — giống hệt φ, δ, H ở mục 7</span></li>
+  </ul>
   <p>Hệ số tiêu tán chuẩn UBVRI điển hình (slide 71, mag/airmass):</p>
   <table>
     <tr><th>Filter</th><th>U</th><th>B</th><th>V</th><th>I</th></tr>

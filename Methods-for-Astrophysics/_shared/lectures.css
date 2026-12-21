@@ -16,7 +16,29 @@ h3 .l-en, h3 .l-vi { display: block; }
   padding:6px 16px; cursor:pointer; font-size:.85rem; font-weight:600; color:var(--navy-2);
 }
 .lang-switch button.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
-#toggle-all-sol{ margin-left:auto; border-radius:8px; }
+#toggle-all-sol{ margin-left:auto; border-radius:8px; white-space:nowrap; }
+/* Bug thật: trên màn hẹp (mobile), margin-left:auto đẩy nút này sát mép phải khi nó tự
+   xuống dòng riêng, làm chữ bị cắt/tràn ra ngoài khung nhìn. Dưới 560px, bỏ auto-margin
+   và cho nút chiếm trọn 1 hàng riêng, căn trái như các nút khác. */
+@media (max-width:560px){
+  #toggle-all-sol{ margin-left:0; flex-basis:100%; white-space:normal; text-align:center; }
+}
+
+.level-filter{
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+  margin:0 0 18px;
+}
+.level-filter span.lf-label{ font-size:.85rem; color:#425067; font-weight:600; }
+.level-filter button{
+  background:#fff; border:1px solid var(--line); border-radius:999px;
+  padding:6px 14px; cursor:pointer; font-size:.83rem; font-weight:600; color:var(--navy-2);
+}
+.level-filter button.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+.level-filter .lf-count{ font-size:.82rem; color:#8893a3; }
+/* Mặc định hiện hết; JS thêm class vào <body> để ẩn bớt theo mức đã chọn */
+body.lf-core-plus .slide-card.lvl-context{ display:none; }
+body.lf-core-only .slide-card.lvl-context,
+body.lf-core-only .slide-card.lvl-important{ display:none; }
 
 .jumpgrid{
   display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; max-height:120px; overflow-y:auto;

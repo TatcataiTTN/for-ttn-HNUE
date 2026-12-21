@@ -78,10 +78,16 @@
   trị được kích lên vùng dẫn (conduction band). Độ nhạy theo bước sóng phụ thuộc <b>band gap</b> — hiệu
   năng lượng giữa vùng hoá trị (đầy, chưa kích thích) và vùng dẫn (chủ yếu trống, kích thích cho phép
   dòng điện chạy).</p>
-  <div class="formula">λ_max (μm) = 1.24 / E_g (eV)</div>
-  <p>Với Silicon, E_g = 1.11 eV → λ_max = 1.12 μm (đã kiểm chứng bằng
-  <code>data/verify/verify_part2_and_classic_formulas.py</code>: tính ra 1.117 μm, khớp giá trị slide
-  làm tròn 1.12 μm). Photon có bước sóng dài hơn λ_max không đủ năng lượng bứt electron — đây là lý do
+  <div class="pd-formula">
+    <div class="pd-formula-label">Bước sóng tối đa phát hiện được (band gap)</div>
+    <div class="pd-formula-math">λ_max (μm) = 1.24 / E_g (eV)</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>λ_max</b><span>Bước sóng dài nhất mà vật liệu còn đủ nhạy để phát hiện, tính bằng micromet (μm)</span></li>
+    <li><b>E_g</b><span>Độ rộng vùng cấm (band gap) của vật liệu bán dẫn, tính bằng electron-volt (eV) <span class="ex">Silicon: E_g=1.11 eV → λ_max=1.24/1.11≈1.117 μm, slide làm tròn 1.12 μm (đã kiểm chứng bằng verify_part2_and_classic_formulas.py)</span></span></li>
+    <li><b>1.24</b><span>Hằng số = hc tính theo đơn vị eV·μm (h: Planck, c: tốc độ ánh sáng) — quy đổi năng lượng photon sang bước sóng</span></li>
+  </ul>
+  <p>Photon có bước sóng dài hơn λ_max không đủ năng lượng bứt electron — đây là lý do
   hồng ngoại cần vật liệu band gap nhỏ hơn Si, còn tia X tương tác qua hấp thụ quang điện và tán xạ
   Compton thay vì cơ chế band gap thông thường.</p>
 
@@ -147,7 +153,17 @@
     hoá về giá trị trung bình bằng 1 rồi chia ảnh khoa học cho flat field — biến thiên độ nhạy phụ
     thuộc bước sóng nên cần 1 flat riêng cho MỖI bộ lọc đang dùng.</li>
   </ol>
-  <div class="formula">Ảnh đã hiệu chỉnh = (Ảnh thô − Pedestal − Master Zero [− Dark]) / Flat</div>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Công thức hiệu chỉnh ảnh CCD cuối cùng</div>
+    <div class="pd-formula-math">Ảnh hiệu chỉnh = (Ảnh thô − Pedestal − Master Zero [− Dark]) / Flat</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>Ảnh thô</b><span>Giá trị ADU đọc trực tiếp từ CCD, chưa qua hiệu chỉnh gì</span></li>
+    <li><b>Pedestal</b><span>Giá trị nền do bộ khuếch đại cộng thêm để tránh số âm (mục 8)</span></li>
+    <li><b>Master Zero</b><span>Ảnh zero/bias trung bình (co-add nhiều ảnh, mục 10, bước 1) — khử hoa văn readout noise hệ thống</span></li>
+    <li><b>Dark</b><span>Ảnh dark frame (mục 10, bước 2) — khử dòng tối tích luỹ theo thời gian phơi sáng; để trong ngoặc vuông vì không phải lúc nào cũng cần (CCD quang học hiện đại dark current rất thấp)</span></li>
+    <li><b>Flat</b><span>Ảnh flat field đã chuẩn hoá về trung bình 1 (mục 10, bước 3) — khử biến thiên độ nhạy pixel-tới-pixel</span></li>
+  </ul>
 
   <div class="card">
     <h3>💡 Giải thích thêm cho người mới bắt đầu</h3>

@@ -34,20 +34,41 @@
 
   <h2 id="chuc-nang">1. Hai chức năng cơ bản của kính thiên văn</h2>
   <h3>Chức năng 1 — Thấy chi tiết hơn (độ phân giải không gian)</h3>
-  <div class="formula">Độ phân giải góc θ (arcsec) ≈ 1.22 × λ / D</div>
-  <p>với λ là bước sóng, D là đường kính vật kính/gương (slide 39). Trong thực tế còn bị giới hạn
-  bởi độ chính xác quang học (tối đa ~0.1") và hiệu ứng khí quyển (seeing).</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Tiêu chuẩn Rayleigh — độ phân giải góc</div>
+    <div class="pd-formula-math">θ (arcsec) ≈ 1.22 × λ / D</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>θ</b><span>Độ phân giải góc nhỏ nhất phân biệt được, tính bằng giây cung (arcsec) — hai điểm cách nhau góc nhỏ hơn θ sẽ nhoè thành một</span></li>
+    <li><b>λ</b><span>Bước sóng ánh sáng quan sát (cùng đơn vị chiều dài với D, vd mét hoặc nm) <span class="ex">slide 61: λ=4000 Å = 4×10⁻⁷ m</span></span></li>
+    <li><b>D</b><span>Đường kính khẩu độ (vật kính/gương), tính bằng mét <span class="ex">Hubble: D=2.4 m</span></span></li>
+  </ul>
+  <p style="font-size:.9rem;color:#667"><b>Ví dụ đã kiểm chứng</b> (slide 61, script
+  <code>verify_optics_formulas.py</code>): θ = 1.22×4×10⁻⁷/2.4 rad × 206265 ≈ <b>0.042″ ≈ 0.04″</b> —
+  khớp giá trị slide công bố cho Hubble.</p>
+  <p>Trong thực tế còn bị giới hạn bởi độ chính xác quang học (tối đa ~0.1") và hiệu ứng khí quyển
+  (seeing, xem Module 01 mục 8) — một kính mặt đất có D lớn hơn Hubble vẫn có thể cho ảnh kém sắc nét
+  hơn nếu seeing (0.4-0.5″) lớn hơn giới hạn nhiễu xạ lý thuyết của chính nó.</p>
 
   <h3>Chức năng 2 — Thấy sáng hơn (công suất gom ánh sáng)</h3>
-  <div class="formula">Công suất gom ánh sáng ∝ (Đường kính kính)²</div>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Công suất gom ánh sáng</div>
+    <div class="pd-formula-math">Công suất gom ánh sáng ∝ D²</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>D</b><span>Đường kính khẩu độ kính (m) — công suất gom sáng (số photon/giây thu được) tỉ lệ với DIỆN TÍCH khẩu độ, tức D², không phải D</span></li>
+  </ul>
   <div class="quote">
     "Larger telescopes is better for Spectroscopy!" <cite>— slide 43</cite>
   </div>
-  <p style="font-size:.9rem;color:#667">Slide 43 minh hoạ bằng ví dụ "ánh sáng thuốc lá ở xa" (mắt
-  người, kính 50cm, BOAO 1.8m, Keck 10m, GMT 25m) — đây là minh hoạ định tính của bài giảng gốc
-  (các con số không khớp hoàn toàn với quy luật D² đơn thuần, có thể còn tính thêm độ nhạy
-  cảm biến/mắt), nên trang này KHÔNG dựng máy tính suy ra khoảng cách từ ví dụ đó để tránh gán một
-  công thức mà slide không nêu rõ; phần "Máy tính tương tác" bên dưới chỉ dùng tỉ lệ D² thuần tuý.</p>
+  <p style="font-size:.9rem;color:#667"><b>Ví dụ đã kiểm chứng</b> (script
+  <code>verify_optics_formulas.py</code>): GMT (D=25 m) so với Keck (D=10 m) →
+  (25/10)² = <b>6.25 lần</b> ánh sáng, với cùng thời gian phơi sáng.<br>
+  Slide 43 còn minh hoạ bằng ví dụ "ánh sáng thuốc lá ở xa" (mắt người, kính 50cm, BOAO 1.8m, Keck
+  10m, GMT 25m) — đây là minh hoạ định tính của bài giảng gốc (các con số không khớp hoàn toàn với
+  quy luật D² đơn thuần, có thể còn tính thêm độ nhạy cảm biến/mắt), nên trang này KHÔNG dựng máy
+  tính suy ra khoảng cách từ ví dụ đó để tránh gán một công thức mà slide không nêu rõ; phần "Máy
+  tính tương tác" bên dưới chỉ dùng tỉ lệ D² thuần tuý.</p>
 
   <h2 id="thiet-ke">2. Hai kiểu thiết kế & lịch sử</h2>
   <ul>
@@ -60,8 +81,25 @@
   Trong lịch sử, đường kính kính quang học lớn nhất tăng gấp đôi sau mỗi ~30 năm (slide 51).</p>
 
   <h2 id="thong-so">3. Thông số cơ bản</h2>
-  <div class="formula">f-ratio = F / D &nbsp;&nbsp;(f/4 nghĩa là F/D = 4 — "quang học nhanh" = f-ratio nhỏ)</div>
-  <div class="formula">Plate scale S = 206265 / F &nbsp;(arcsec/mm, F tính bằng mm)</div>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Tỉ số tiêu cự (f-ratio)</div>
+    <div class="pd-formula-math">f-ratio = F / D</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>F</b><span>Tiêu cự của kính (mm)</span></li>
+    <li><b>D</b><span>Đường kính khẩu độ (cùng đơn vị với F, mm) <span class="ex">D=1m, f/4 → F=4×1m=4000mm (đã kiểm chứng)</span></span></li>
+    <li><b>f-ratio</b><span>"f/4" nghĩa là F/D=4 — "quang học nhanh" = f-ratio nhỏ, cho trường nhìn rộng hơn</span></li>
+  </ul>
+
+  <div class="pd-formula">
+    <div class="pd-formula-label">Plate scale</div>
+    <div class="pd-formula-math">S = 206265 / F</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>S</b><span>Plate scale — số giây cung (arcsec) trên mỗi mm ở mặt phẳng tiêu</span></li>
+    <li><b>F</b><span>Tiêu cự, tính bằng mm <span class="ex">F=4000mm → S=206265/4000≈51.57″/mm (đã kiểm chứng)</span></span></li>
+    <li><b>206265</b><span>Hằng số arcsec-trên-radian (= 180×3600/π), xuất hiện trong mọi công thức góc nhỏ của site này</span></li>
+  </ul>
   <p>F nhỏ (f-ratio nhỏ) cho trường nhìn (FOV) rộng hơn. Ảnh của 2 vật cách nhau góc θ trên bầu trời
   sẽ cách nhau s = F·sinθ trên mặt phẳng tiêu (slide 48).</p>
   <p><b>Ví dụ đã kiểm chứng (slide 61):</b> Hubble, giới hạn nhiễu xạ θ = 1.22λ/2.4m = 0.04" ở bước
@@ -101,8 +139,15 @@
   <p>Mặt sóng tới được đo bằng một ngôi sao dẫn đường tự nhiên (phải đủ sáng, giới hạn vùng trời
   khả dụng) hoặc bằng laser. Độ phân giải đạt được có thể tới <b>0.05"</b> — tốt hơn cả giới hạn
   nhiễu xạ của Hubble ở near-IR, đổi lại trường nhìn bị giới hạn (slide 63).</p>
-  <div class="formula">Strehl ratio S = cường độ đỉnh thực tế / cường độ đỉnh lý thuyết tối đa</div>
-  <p>Với Keck AO, Strehl ratio tốt nhất đạt khoảng 0.5–0.6 (slide 63).</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Tỉ số Strehl</div>
+    <div class="pd-formula-math">S = I_thực tế / I_lý thuyết</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>S</b><span>Tỉ số Strehl, không đơn vị, 0 ≤ S ≤ 1 — S=1 nghĩa là ảnh đạt đúng giới hạn nhiễu xạ lý tưởng</span></li>
+    <li><b>I_thực tế</b><span>Cường độ đỉnh của ảnh điểm sáng đo được thực tế, sau khi qua khí quyển + AO</span></li>
+    <li><b>I_lý thuyết</b><span>Cường độ đỉnh lý thuyết tối đa (giới hạn nhiễu xạ, không khí quyển) <span class="ex">Keck AO tốt nhất: S≈0.5–0.6 (slide 63) — AO khôi phục được khoảng một nửa độ sắc nét lý thuyết</span></span></li>
+  </ul>
 
   <h2 id="khao-sat">7. Các khảo sát bầu trời lớn (Large Area Optical Surveys)</h2>
   <table>

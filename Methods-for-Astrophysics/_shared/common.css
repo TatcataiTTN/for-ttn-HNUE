@@ -12,13 +12,23 @@
   font-size:17px;
 }
 *{box-sizing:border-box}
+html{overflow-x:hidden}
 body{
   margin:0;
   font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   background:var(--paper);
   color:var(--ink);
   line-height:1.55;
+  overflow-x:hidden;
+  max-width:100vw;
 }
+/* Bug thật: tên file dài trong <code> (vd ptanh_part1_introduction.pdf) không có dấu gạch ngang
+   để trình duyệt tự ngắt dòng -> tràn ngang toàn trang trên mobile. Luôn cho phép ngắt. */
+code{
+  word-break:break-word;
+  overflow-wrap:break-word;
+}
+img,svg{max-width:100%}
 .topbar{
   background:linear-gradient(120deg,var(--navy),var(--navy-2));
   color:#fff;
@@ -91,6 +101,69 @@ p{margin:.7em 0}
   font-size:1.15rem;
   margin:1em 0;
   overflow-x:auto;
+}
+
+/* Khối công thức đóng khung chuẩn (pd-formula), theo
+   build-complete-self-study-system/references/07-interactive-components.md mục 7.6:
+   LUÔN đi kèm .pd-formula-label (tên công thức) và .pd-legend (giải thích từng ký hiệu
+   + đơn vị + ví dụ số đã kiểm chứng) — một khối công thức trần không nhãn, không chú giải
+   là CHƯA ĐẠT chuẩn, dù công thức đúng. */
+.pd-formula{
+  background:#0b1d3a;
+  border:2px solid var(--accent);
+  border-radius:10px;
+  padding:16px 20px;
+  margin:1.1em 0 .4em;
+  text-align:center;
+  overflow-x:auto;
+}
+.pd-formula-label{
+  font-size:.72rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:#8fc4ff;
+  margin-bottom:8px;
+}
+.pd-formula-math{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:1.2rem;
+  font-weight:700;
+  color:#eaf2ff;
+  line-height:1.7;
+}
+.pd-legend{
+  list-style:none;
+  margin:.6em 0 1.4em;
+  padding:0;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:7px 16px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0;
+  padding:14px 18px;
+  font-size:.93rem;
+}
+.pd-legend li{display:contents}
+.pd-legend b{
+  color:var(--navy-2);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  white-space:nowrap;
+}
+.pd-legend .ex{
+  display:block;
+  margin-top:2px;
+  font-size:.86rem;
+  color:#1f9d55;
+  background:#eefaf1;
+  border-radius:5px;
+  padding:2px 8px;
+}
+@media (max-width:560px){
+  .pd-legend{grid-template-columns:1fr}
+  .pd-legend b{display:block;margin-bottom:2px}
 }
 .source-tag{
   display:inline-block;
